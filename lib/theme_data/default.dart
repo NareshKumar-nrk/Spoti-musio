@@ -13,20 +13,20 @@ class Default_Theme {
       TextStyle(fontFamily: "FontAwesome-Solids");
 
   // Colors
-  static const themeColor = Color(0xFF0A040C);
-  static const primaryColor1 = Color(0xFFDAEAF7);
-  static const primaryColor2 = Color.fromARGB(255, 242, 231, 240);
-  static const accentColor1 = Color(0xFF0EA5E0);
-  static const accentColor1light = Color(0xFF18C9ED);
-  static const accentColor2 = Color(0xFFFE385E);
-  static const successColor = Color(0xFF5EFF43);
+  static const themeColor = Color(0xFF0A0A0F);
+  static const primaryColor1 = Color(0xFFE0E7FF);
+  static const primaryColor2 = Color(0xFF1E1E2E);
+  static const accentColor1 = Color(0xFF06B6D4);
+  static const accentColor1light = Color(0xFF22D3EE);
+  static const accentColor2 = Color(0xFF3B82F6);
+  static const successColor = Color(0xFF22C55E);
 
   ThemeData get defaultThemeData {
     const darkScheme = ColorScheme.dark(
       primary: accentColor2,
       secondary: accentColor1,
       surface: themeColor,
-      surfaceContainerHighest: Color(0xFF1A111B),
+      surfaceContainerHighest: Color(0xFF1A1A24),
       onPrimary: primaryColor1,
       onSecondary: primaryColor1,
       onSurface: primaryColor1,
@@ -94,7 +94,7 @@ class Default_Theme {
 
       // 🔹 Fix for white popup menus / dropdowns
       popupMenuTheme: const PopupMenuThemeData(
-        color: Color.fromARGB(255, 23, 18, 25),
+        color: Color(0xFF16161F),
         textStyle: TextStyle(color: primaryColor1),
       ),
       dropdownMenuTheme: const DropdownMenuThemeData(

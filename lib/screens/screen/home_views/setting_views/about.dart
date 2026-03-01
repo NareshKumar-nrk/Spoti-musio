@@ -124,7 +124,7 @@ class About extends StatelessWidget {
                       spacing: 6,
                       children: [
                         Text(
-                          'BloomeeTunes',
+                          'Muziq-vibez',
                           style: TextStyle(
                             fontSize: 28,
                             fontWeight: FontWeight.bold,
