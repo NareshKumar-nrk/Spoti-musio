@@ -1,0 +1,36 @@
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Musiq Logo - Gradient Note (512x512) -->
+  <!-- For general use and web -->
+  
+  <!-- Rounded Square Background -->
+  <rect width="512" height="512" rx="113" fill="#0D0D0D"/>
+  
+  <!-- Subtle Background Glow -->
+  <circle cx="256" cy="256" r="200" fill="url(#bgGlow2)" opacity="0.2"/>
+  
+  <defs>
+    <linearGradient id="noteGradient2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#FF006E"/>
+      <stop offset="45%" style="stop-color:#7B2CBF"/>
+      <stop offset="100%" style="stop-color:#00B4D8"/>
+    </linearGradient>
+    
+    <radialGradient id="bgGlow2" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" style="stop-color:#FF006E;stop-opacity:0.3"/>
+      <stop offset="100%" style="stop-color:#00B4D8;stop-opacity:0"/>
+    </radialGradient>
+  </defs>
+  
+  <!-- Musical Note -->
+  <ellipse cx="280" cy="310" rx="72" ry="58" fill="url(#noteGradient2)"/>
+  <rect x="260" y="130" width="38" height="192" rx="19" fill="url(#noteGradient2)"/>
+  <path d="M 279 155 Q 360 175 360 240 Q 360 280 290 260 L 298 222 Q 325 235 325 205 Q 325 180 279 167 Z" 
+        fill="url(#noteGradient2)"/>
+  
+  <!-- Highlights -->
+  <ellipse cx="270" cy="300" rx="32" ry="25" fill="#FFFFFF" opacity="0.15" transform="rotate(-15 270 300)"/>
+  <circle cx="256" cy="256" r="5" fill="#00D4FF" opacity="0.6"/>
+  
+  <!-- Border -->
+  <rect x="8" y="8" width="496" height="496" rx="113" fill="none" stroke="url(#noteGradient2)" stroke-width="2" opacity="0.3"/>
+</svg>

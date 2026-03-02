@@ -9,6 +9,7 @@ import 'package:Bloomee/model/MediaPlaylistModel.dart';
 import 'package:Bloomee/screens/screen/home_views/recents_view.dart';
 import 'package:Bloomee/screens/screen/home_views/setting_views/about.dart';
 import 'package:Bloomee/screens/widgets/more_bottom_sheet.dart';
+import 'package:Bloomee/screens/widgets/shimmer_widget.dart';
 import 'package:Bloomee/screens/widgets/sign_board_widget.dart';
 import 'package:Bloomee/screens/widgets/song_tile.dart';
 import 'package:flutter/material.dart';
@@ -198,7 +199,11 @@ class _ExploreScreenState extends State<ExploreScreen> {
                                     icon: MingCute.wifi_off_line,
                                   );
                                 }
-                                return const SizedBox();
+                                // Shimmer loading while fetching data
+                                return ShimmerHorizontalList(
+                                  itemCount: 4,
+                                  duration: const Duration(milliseconds: 1500),
+                                );
                               },
                             );
                           }

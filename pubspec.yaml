@@ -1,4 +1,4 @@
-name: Bloomee
+name: Musiq
 description: An Open source Free Music Player.
 
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev
@@ -115,17 +115,20 @@ dev_dependencies:
 flutter_launcher_icons:
   android: true
   ios: true
-  adaptive_icon_background: "assets/icons/bloomee_light_gradient.png"
-  adaptive_icon_foreground: "assets/icons/BloomeeTunes4ZoomedOut2.png"
-  image_path: "assets/icons/BloomeeLogoFG.png"
+  adaptive_icon_background: "assets/icons/musiq_logo_bg.svg"
+  adaptive_icon_foreground: "assets/icons/musiq_logo_fg.svg"
+  image_path: "assets/icons/musiq_logo_gradient_note.svg"
   min_sdk_android: 21 # android min sdk min:16, default 21
 
   macos:
     generate: true
-    image_path: "assets/icons/BloomeeLogo4.png"
+    image_path: "assets/icons/musiq_logo_gradient_note.svg"
   windows:
     generate: true
-    image_path: "assets/icons/BloomeeLogo4.png"
+    image_path: "assets/icons/musiq_logo_gradient_note.svg"
+  linux:
+    generate: true
+    image_path: "assets/icons/musiq_logo_gradient_note.svg"
     
 
 # The following section is specific to Flutter packages.
@@ -134,9 +137,10 @@ flutter:
 
   # To add assets to your application, add an assets section, like this:
   assets:
-    - assets/icons/bloomee_new_logo_c.png
+    - assets/icons/musiq_logo_gradient_note.svg
+    - assets/icons/musiq_logo_fg.svg
+    - assets/icons/musiq_logo_bg.svg
     - assets/icons/lazy_loading.png
-    - assets/icons/BloomeeLogoFG.png
     
   fonts:
     - family: Unageo

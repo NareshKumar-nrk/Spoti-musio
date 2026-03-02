@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Musiq Logo - Gradient Note Design</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #0a0a0a 100%);
+            min-height: 100vh;
+            padding: 60px 20px;
+            color: #fff;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        h1 {
+            font-size: 3.5rem;
+            background: linear-gradient(135deg, #FF006E, #7B2CBF, #00B4D8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 16px;
+        }
+        
+        .subtitle {
+            color: #888;
+            font-size: 1.3rem;
+        }
+        
+        .main-logo {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 80px;
+            animation: fadeIn 1s ease;
+        }
+        
+        .logo-card {
+            background: rgba(30, 30, 50, 0.6);
+            backdrop-filter: blur(10px);
+            border-radius: 32px;
+            padding: 60px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            max-width: 600px;
+        }
+        
+        .logo-card:hover {
+            border-color: rgba(255, 0, 110, 0.3);
+            box-shadow: 0 30px 60px rgba(255, 0, 110, 0.2);
+        }
+        
+        .size-variants {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-top: 60px;
+        }
+        
+        .size-card {
+            background: rgba(30, 30, 50, 0.6);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .size-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(0, 212, 255, 0.3);
+        }
+        
+        .size-label {
+            margin-top: 16px;
+            color: #00D4FF;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+        
+        .color-palette {
+            margin-top: 80px;
+            background: rgba(30, 30, 50, 0.6);
+            border-radius: 32px;
+            padding: 50px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .color-palette h2 {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 2rem;
+        }
+        
+        .colors {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 24px;
+        }
+        
+        .color-swatch {
+            text-align: center;
+        }
+        
+        .swatch {
+            width: 100%;
+            height: 120px;
+            border-radius: 16px;
+            margin-bottom: 12px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+        }
+        
+        .color-name {
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: #fff;
+        }
+        
+        .color-hex {
+            color: #00D4FF;
+            font-family: monospace;
+            font-size: 0.95rem;
+        }
+        
+        .platform-mockups {
+            margin-top: 80px;
+        }
+        
+        .platform-mockups h2 {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 2rem;
+        }
+        
+        .platform-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .platform-card {
+            background: rgba(30, 30, 50, 0.6);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .platform-name {
+            margin-top: 16px;
+            color: #fff;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+        
+        .platform-info {
+            color: #888;
+            font-size: 0.9rem;
+            margin-top: 8px;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎵 Musiq - Gradient Note Logo</h1>
+            <p class="subtitle">Modern Rounded Square Design for App Icons</p>
+        </header>
+        
+        <!-- Main Logo Display -->
+        <div class="main-logo">
+            <div class="logo-card">
+                <!-- Embedded SVG Logo -->
+                <svg width="400" height="400" viewBox="0 0 1024 1024" fill="none">
+                    <rect width="1024" height="1024" rx="226" fill="#0D0D0D"/>
+                    <circle cx="512" cy="512" r="400" fill="url(#bgGlow)" opacity="0.2"/>
+                    <defs>
+                        <linearGradient id="noteGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#FF006E"/>
+                            <stop offset="45%" style="stop-color:#7B2CBF"/>
+                            <stop offset="100%" style="stop-color:#00B4D8"/>
+                        </linearGradient>
+                        <radialGradient id="bgGlow" cx="50%" cy="50%" r="50%">
+                            <stop offset="0%" style="stop-color:#FF006E;stop-opacity:0.3"/>
+                            <stop offset="100%" style="stop-color:#00B4D8;stop-opacity:0"/>
+                        </radialGradient>
+                    </defs>
+                    <ellipse cx="560" cy="620" rx="145" ry="115" fill="url(#noteGradient)"/>
+                    <rect x="520" y="260" width="75" height="385" rx="38" fill="url(#noteGradient)"/>
+                    <path d="M 558 310 Q 720 350 720 480 Q 720 560 580 520 L 595 445 Q 650 470 650 410 Q 650 360 558 335 Z" fill="url(#noteGradient)"/>
+                    <ellipse cx="540" cy="600" rx="65" ry="50" fill="#FFFFFF" opacity="0.15" transform="rotate(-15 540 600)"/>
+                    <circle cx="512" cy="512" r="10" fill="#00D4FF" opacity="0.6"/>
+                    <rect x="10" y="10" width="1004" height="1004" rx="226" fill="none" stroke="url(#noteGradient)" stroke-width="3" opacity="0.3"/>
+                </svg>
+                <h2 style="margin-top: 30px; font-size: 1.8rem;">Gradient Note</h2>
+                <p style="color: #888; margin-top: 12px;">Rounded square design optimized for app icons across all platforms</p>
+                <div style="display: inline-block; margin-top: 20px; padding: 10px 30px; background: linear-gradient(135deg, #FF006E, #7B2CBF, #00B4D8); border-radius: 25px; font-weight: 600;">1024×1024px</div>
+            </div>
+        </div>
+        
+        <!-- Size Variants -->
+        <div class="size-variants">
+            <div class="size-card">
+                <svg width="180" height="180" viewBox="0 0 1024 1024" fill="none">
+                    <rect width="1024" height="1024" rx="226" fill="#0D0D0D"/>
+                    <ellipse cx="560" cy="620" rx="145" ry="115" fill="url(#grad1)"/>
+                    <rect x="520" y="260" width="75" height="385" rx="38" fill="url(#grad1)"/>
+                    <path d="M 558 310 Q 720 350 720 480 Q 720 560 580 520 L 595 445 Q 650 470 650 410 Q 650 360 558 335 Z" fill="url(#grad1)"/>
+                    <defs><linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#FF006E"/><stop offset="45%" style="stop-color:#7B2CBF"/><stop offset="100%" style="stop-color:#00B4D8"/></linearGradient></defs>
+                </svg>
+                <div class="size-label">1024×1024px<br>Master SVG</div>
+            </div>
+            
+            <div class="size-card">
+                <svg width="180" height="180" viewBox="0 0 512 512" fill="none">
+                    <rect width="512" height="512" rx="113" fill="#0D0D0D"/>
+                    <ellipse cx="280" cy="310" rx="72" ry="58" fill="url(#grad2)"/>
+                    <rect x="260" y="130" width="38" height="192" rx="19" fill="url(#grad2)"/>
+                    <path d="M 279 155 Q 360 175 360 240 Q 360 280 290 260 L 298 222 Q 325 235 325 205 Q 325 180 279 167 Z" fill="url(#grad2)"/>
+                    <defs><linearGradient id="grad2" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#FF006E"/><stop offset="45%" style="stop-color:#7B2CBF"/><stop offset="100%" style="stop-color:#00B4D8"/></linearGradient></defs>
+                </svg>
+                <div class="size-label">512×512px<br>Web & General</div>
+            </div>
+            
+            <div class="size-card">
+                <svg width="180" height="180" viewBox="0 0 512 512" fill="none">
+                    <rect width="512" height="512" rx="113" fill="#0D0D0D"/>
+                    <ellipse cx="280" cy="310" rx="72" ry="58" fill="url(#grad3)"/>
+                    <rect x="260" y="130" width="38" height="192" rx="19" fill="url(#grad3)"/>
+                    <path d="M 279 155 Q 360 175 360 240 Q 360 280 290 260 L 298 222 Q 325 235 325 205 Q 325 180 279 167 Z" fill="url(#grad3)"/>
+                    <circle cx="256" cy="256" r="5" fill="#00D4FF" opacity="0.6"/>
+                    <defs><linearGradient id="grad3" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#FF006E"/><stop offset="45%" style="stop-color:#7B2CBF"/><stop offset="100%" style="stop-color:#00B4D8"/></linearGradient></defs>
+                </svg>
+                <div class="size-label">256×256px<br>Desktop</div>
+            </div>
+            
+            <div class="size-card">
+                <svg width="180" height="180" viewBox="0 0 512 512" fill="none">
+                    <rect width="512" height="512" rx="113" fill="#0D0D0D"/>
+                    <ellipse cx="280" cy="310" rx="72" ry="58" fill="url(#grad4)"/>
+                    <rect x="260" y="130" width="38" height="192" rx="19" fill="url(#grad4)"/>
+                    <path d="M 279 155 Q 360 175 360 240 Q 360 280 290 260 L 298 222 Q 325 235 325 205 Q 325 180 279 167 Z" fill="url(#grad4)"/>
+                    <defs><linearGradient id="grad4" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#FF006E"/><stop offset="45%" style="stop-color:#7B2CBF"/><stop offset="100%" style="stop-color:#00B4D8"/></linearGradient></defs>
+                </svg>
+                <div class="size-label">128×128px<br>Taskbar</div>
+            </div>
+        </div>
+        
+        <!-- Color Palette -->
+        <div class="color-palette">
+            <h2>🎨 Logo Color Palette</h2>
+            <div class="colors">
+                <div class="color-swatch">
+                    <div class="swatch" style="background: linear-gradient(135deg, #FF006E, #C9187A);"></div>
+                    <div class="color-name">Pink Red</div>
+                    <div class="color-hex">#FF006E</div>
+                </div>
+                <div class="color-swatch">
+                    <div class="swatch" style="background: linear-gradient(135deg, #9D4EDD, #7B2CBF);"></div>
+                    <div class="color-name">Purple</div>
+                    <div class="color-hex">#7B2CBF</div>
+                </div>
+                <div class="color-swatch">
+                    <div class="swatch" style="background: linear-gradient(135deg, #00B4D8, #0077B6);"></div>
+                    <div class="color-name">Ocean Blue</div>
+                    <div class="color-hex">#00B4D8</div>
+                </div>
+                <div class="color-swatch">
+                    <div class="swatch" style="background: linear-gradient(135deg, #00D4FF, #0096C7);"></div>
+                    <div class="color-name">Cyan</div>
+                    <div class="color-hex">#00D4FF</div>
+                </div>
+                <div class="color-swatch">
+                    <div class="swatch" style="background: linear-gradient(135deg, #1A1A1A, #0D0D0D);"></div>
+                    <div class="color-name">Dark Background</div>
+                    <div class="color-hex">#0D0D0D</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Platform Mockups -->
+        <div class="platform-mockups">
+            <h2>📱 Platform Usage</h2>
+            <div class="platform-grid">
+                <div class="platform-card">
+                    <svg width="120" height="120" viewBox="0 0 512 512" fill="none">
+                        <rect width="512" height="512" rx="113" fill="#0D0D0D"/>
+                        <ellipse cx="280" cy="310" rx="72" ry="58" fill="url(#pgrad1)"/>
+                        <rect x="260" y="130" width="38" height="192" rx="19" fill="url(#pgrad1)"/>
+                        <path d="M 279 155 Q 360 175 360 240 Q 360 280 290 260 L 298 222 Q 325 235 325 205 Q 325 180 279 167 Z" fill="url(#pgrad1)"/>
+                        <defs><linearGradient id="pgrad1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#FF006E"/><stop offset="45%" style="stop-color:#7B2CBF"/><stop offset="100%" style="stop-color:#00B4D8"/></linearGradient></defs>
+                    </svg>
+                    <div class="platform-name">Android</div>
+                    <div class="platform-info">Adaptive Icon<br>Foreground + Background</div>
+                </div>
+                
+                <div class="platform-card">
+                    <svg width="120" height="120" viewBox="0 0 512 512" fill="none">
+                        <rect width="512" height="512" rx="113" fill="#0D0D0D"/>
+                        <ellipse cx="280" cy="310" rx="72" ry="58" fill="url(#pgrad2)"/>
+                        <rect x="260" y="130" width="38" height="192" rx="19" fill="url(#pgrad2)"/>
+                        <path d="M 279 155 Q 360 175 360 240 Q 360 280 290 260 L 298 222 Q 325 235 325 205 Q 325 180 279 167 Z" fill="url(#pgrad2)"/>
+                        <defs><linearGradient id="pgrad2" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#FF006E"/><stop offset="45%" style="stop-color:#7B2CBF"/><stop offset="100%" style="stop-color:#00B4D8"/></linearGradient></defs>
+                    </svg>
+                    <div class="platform-name">iOS</div>
+                    <div class="platform-info">App Store Icon<br>1024×1024px</div>
+                </div>
+                
+                <div class="platform-card">
+                    <svg width="120" height="120" viewBox="0 0 512 512" fill="none">
+                        <rect width="512" height="512" rx="113" fill="#0D0D0D"/>
+                        <ellipse cx="280" cy="310" rx="72" ry="58" fill="url(#pgrad3)"/>
+                        <rect x="260" y="130" width="38" height="192" rx="19" fill="url(#pgrad3)"/>
+                        <path d="M 279 155 Q 360 175 360 240 Q 360 280 290 260 L 298 222 Q 325 235 325 205 Q 325 180 279 167 Z" fill="url(#pgrad3)"/>
+                        <defs><linearGradient id="pgrad3" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#FF006E"/><stop offset="45%" style="stop-color:#7B2CBF"/><stop offset="100%" style="stop-color:#00B4D8"/></linearGradient></defs>
+                    </svg>
+                    <div class="platform-name">Windows</div>
+                    <div class="platform-info">App Icon & Taskbar<br>256×256px</div>
+                </div>
+                
+                <div class="platform-card">
+                    <svg width="120" height="120" viewBox="0 0 512 512" fill="none">
+                        <rect width="512" height="512" rx="113" fill="#0D0D0D"/>
+                        <ellipse cx="280" cy="310" rx="72" ry="58" fill="url(#pgrad4)"/>
+                        <rect x="260" y="130" width="38" height="192" rx="19" fill="url(#pgrad4)"/>
+                        <path d="M 279 155 Q 360 175 360 240 Q 360 280 290 260 L 298 222 Q 325 235 325 205 Q 325 180 279 167 Z" fill="url(#pgrad4)"/>
+                        <defs><linearGradient id="pgrad4" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#FF006E"/><stop offset="45%" style="stop-color:#7B2CBF"/><stop offset="100%" style="stop-color:#00B4D8"/></linearGradient></defs>
+                    </svg>
+                    <div class="platform-name">Linux</div>
+                    <div class="platform-info">Desktop & Launcher<br>512×512px</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

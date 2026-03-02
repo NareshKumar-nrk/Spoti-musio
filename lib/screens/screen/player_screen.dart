@@ -201,6 +201,7 @@ class _PlayerUI extends StatelessWidget {
             height: constraints.maxHeight * 0.92,
             child: Stack(
               children: [
+                // Blur background with album art colors
                 Positioned.fill(
                   child: AnimatedBuilder(
                     animation: tabController.animation!,
@@ -211,7 +212,7 @@ class _PlayerUI extends StatelessWidget {
                         child: child,
                       );
                     },
-                    child: const AmbientImgShadowWidget(),
+                    child: const _BlurredBackgroundWidget(),
                   ),
                 ),
                 SizedBox(
@@ -283,14 +284,31 @@ class CoverImageVolSlider extends StatelessWidget {
             builder: (context, snapshot) {
               final artUri = snapshot.data?.artUri?.toString() ?? "";
               return LayoutBuilder(builder: (context, constraints) {
-                return ConstrainedBox(
-                  constraints: BoxConstraints(
-                      maxWidth: constraints.maxWidth * 0.98,
-                      maxHeight: constraints.maxHeight * 0.98),
-                  child: LoadImageCached(
-                      imageUrl: formatImgURL(artUri, ImageQuality.high),
-                      fallbackUrl: formatImgURL(artUri, ImageQuality.medium),
-                      fit: BoxFit.fitWidth),
+                return Container(
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(20),
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.black.withValues(alpha: 0.4),
+                        blurRadius: 20,
+                        offset: const Offset(0, 10),
+                      ),
+                      BoxShadow(
+                        color: Default_Theme.accentColor1.withValues(alpha: 0.15),
+                        blurRadius: 30,
+                        offset: const Offset(0, 5),
+                      ),
+                    ],
+                  ),
+                  child: ConstrainedBox(
+                    constraints: BoxConstraints(
+                        maxWidth: constraints.maxWidth * 0.98,
+                        maxHeight: constraints.maxHeight * 0.98),
+                    child: LoadImageCached(
+                        imageUrl: formatImgURL(artUri, ImageQuality.high),
+                        fallbackUrl: formatImgURL(artUri, ImageQuality.medium),
+                        fit: BoxFit.cover),
+                  ),
                 );
               });
             }),
@@ -305,19 +323,28 @@ class PlayerCtrlWidgets extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      width: MediaQuery.of(context).size.width * 0.92,
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [
+            Colors.transparent,
+            Default_Theme.themeColor.withValues(alpha: 0.5),
+          ],
+        ),
+        borderRadius: const BorderRadius.vertical(bottom: Radius.circular(24)),
+      ),
       child: Column(
         children: [
           const _SongInfoRow(),
-          const Padding(
-            padding: EdgeInsets.only(top: 10),
-            child: _PlayerProgressBar(),
-          ),
+          const SizedBox(height: 12),
+          const _PlayerProgressBar(),
           ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 400),
+            constraints: const BoxConstraints(maxWidth: 450),
             child: Padding(
-              padding: const EdgeInsets.only(top: 25),
+              padding: const EdgeInsets.only(top: 20),
               child: _PlayerControlsRow(musicPlayer: musicPlayer),
             ),
           ),
@@ -333,55 +360,71 @@ class _SongInfoRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final bloomeePlayerCubit = context.read<BloomeePlayerCubit>();
-    return Row(
-      children: [
-        Expanded(
-          flex: 7,
-          child: StreamBuilder<MediaItem?>(
-              stream: bloomeePlayerCubit.bloomeePlayer.mediaItem,
-              builder: (context, snapshot) {
-                final mediaItem = snapshot.data;
-                return Column(
-                  mainAxisAlignment: MainAxisAlignment.start,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    SingleChildScrollView(
-                      scrollDirection: Axis.horizontal,
-                      clipBehavior: Clip.antiAlias,
-                      child: SelectableText(
-                        mediaItem?.title ?? "Unknown",
-                        textAlign: TextAlign.start,
-                        style: Default_Theme.secondoryTextStyle.merge(
-                            const TextStyle(
-                                fontSize: 22,
-                                fontFamily: "NotoSans",
-                                fontWeight: FontWeight.w700,
-                                overflow: TextOverflow.ellipsis,
-                                color: Default_Theme.primaryColor1)),
-                      ),
-                    ),
-                    SingleChildScrollView(
-                      scrollDirection: Axis.horizontal,
-                      child: SelectableText(
-                        mediaItem?.artist ?? "Unknown",
-                        textAlign: TextAlign.start,
-                        style: Default_Theme.secondoryTextStyle.merge(TextStyle(
-                            fontSize: 15,
-                            fontFamily: "NotoSans",
-                            fontWeight: FontWeight.w500,
-                            overflow: TextOverflow.ellipsis,
-                            color: Default_Theme.primaryColor1
-                                .withValues(alpha: 0.7))),
-                      ),
-                    )
-                  ],
-                );
-              }),
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [
+            Colors.transparent,
+            Default_Theme.themeColor.withValues(alpha: 0.3),
+          ],
         ),
-        const Spacer(),
-        const _DownloadButton(),
-        const _LikeButton(),
-      ],
+      ),
+      child: Row(
+        children: [
+          Expanded(
+            flex: 7,
+            child: StreamBuilder<MediaItem?>(
+                stream: bloomeePlayerCubit.bloomeePlayer.mediaItem,
+                builder: (context, snapshot) {
+                  final mediaItem = snapshot.data;
+                  return Column(
+                    mainAxisAlignment: MainAxisAlignment.start,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      SingleChildScrollView(
+                        scrollDirection: Axis.horizontal,
+                        clipBehavior: Clip.antiAlias,
+                        child: SelectableText(
+                          mediaItem?.title ?? "Unknown",
+                          textAlign: TextAlign.start,
+                          style: Default_Theme.secondoryTextStyle.merge(
+                              const TextStyle(
+                                  fontSize: 24,
+                                  fontFamily: "NotoSans",
+                                  fontWeight: FontWeight.bold,
+                                  overflow: TextOverflow.ellipsis,
+                                  color: Default_Theme.primaryColor1,
+                                  letterSpacing: 0.5)),
+                        ),
+                      ),
+                      const SizedBox(height: 4),
+                      SingleChildScrollView(
+                        scrollDirection: Axis.horizontal,
+                        child: SelectableText(
+                          mediaItem?.artist ?? "Unknown",
+                          textAlign: TextAlign.start,
+                          style: Default_Theme.secondoryTextStyle.merge(TextStyle(
+                              fontSize: 16,
+                              fontFamily: "NotoSans",
+                              fontWeight: FontWeight.w500,
+                              overflow: TextOverflow.ellipsis,
+                              color: Default_Theme.primaryColor2,
+                              letterSpacing: 0.3)),
+                        ),
+                      ),
+                    ],
+                  );
+                }),
+          ),
+          const SizedBox(width: 12),
+          const _DownloadButton(),
+          const SizedBox(width: 4),
+          const _LikeButton(),
+        ],
+      ),
     );
   }
 }
@@ -515,7 +558,7 @@ class _PlayerControlsRow extends StatelessWidget {
   const _PlayerControlsRow({required this.musicPlayer});
 
   Widget _buildControlColumn(
-      {required Widget topWidget, Widget? bottomWidget}) {
+      {required Widget topWidget, Widget? bottomWidget, double? width}) {
     const double primaryRowHeight = 75.0;
     return Column(
       mainAxisSize: MainAxisSize.min,
@@ -528,6 +571,7 @@ class _PlayerControlsRow extends StatelessWidget {
         if (bottomWidget != null)
           SizedBox(
             height: 40,
+            width: width,
             child: bottomWidget,
           ),
       ],
@@ -543,30 +587,52 @@ class _PlayerControlsRow extends StatelessWidget {
         _buildControlColumn(
           topWidget: Tooltip(
             message: "Timer",
-            child: IconButton(
-              padding: const EdgeInsets.all(5),
-              constraints: const BoxConstraints(),
-              style: const ButtonStyle(
-                  tapTargetSize: MaterialTapTargetSize.shrinkWrap),
-              onPressed: () {
-                Navigator.push(context,
-                    MaterialPageRoute(builder: (_) => const TimerView()));
-              },
-              icon: const Icon(MingCute.alarm_1_line,
-                  color: Default_Theme.primaryColor1, size: 30),
+            child: Container(
+              padding: const EdgeInsets.all(12),
+              decoration: BoxDecoration(
+                color: Default_Theme.surfaceElevated,
+                borderRadius: BorderRadius.circular(16),
+                border: Border.all(
+                  color: Default_Theme.accentColor1.withValues(alpha: 0.2),
+                  width: 1,
+                ),
+              ),
+              child: IconButton(
+                padding: EdgeInsets.zero,
+                constraints: const BoxConstraints(),
+                style: const ButtonStyle(
+                    tapTargetSize: MaterialTapTargetSize.shrinkWrap),
+                onPressed: () {
+                  Navigator.push(context,
+                      MaterialPageRoute(builder: (_) => const TimerView()));
+                },
+                icon: const Icon(MingCute.alarm_1_line,
+                    color: Default_Theme.primaryColor1, size: 28),
+              ),
             ),
           ),
           bottomWidget: const _LoopControl(),
         ),
         _buildControlColumn(
-          topWidget: IconButton(
-            padding: const EdgeInsets.all(5),
-            constraints: const BoxConstraints(),
-            style: const ButtonStyle(
-                tapTargetSize: MaterialTapTargetSize.shrinkWrap),
-            onPressed: () => musicPlayer.skipToPrevious(),
-            icon: const Icon(MingCute.skip_previous_fill,
-                color: Default_Theme.primaryColor1, size: 30),
+          topWidget: Container(
+            padding: const EdgeInsets.all(12),
+            decoration: BoxDecoration(
+              color: Default_Theme.surfaceElevated,
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(
+                color: Default_Theme.accentColor1.withValues(alpha: 0.2),
+                width: 1,
+              ),
+            ),
+            child: IconButton(
+              padding: EdgeInsets.zero,
+              constraints: const BoxConstraints(),
+              style: const ButtonStyle(
+                  tapTargetSize: MaterialTapTargetSize.shrinkWrap),
+              onPressed: () => musicPlayer.skipToPrevious(),
+              icon: const Icon(MingCute.skip_previous_fill,
+                  color: Default_Theme.primaryColor1, size: 28),
+            ),
           ),
           bottomWidget: Tooltip(
             message: "Lyrics",
@@ -593,14 +659,25 @@ class _PlayerControlsRow extends StatelessWidget {
         ),
         const _PlayPauseButton(),
         _buildControlColumn(
-          topWidget: IconButton(
-            padding: const EdgeInsets.all(5),
-            constraints: const BoxConstraints(),
-            style: const ButtonStyle(
-                tapTargetSize: MaterialTapTargetSize.shrinkWrap),
-            onPressed: () => musicPlayer.skipToNext(),
-            icon: const Icon(MingCute.skip_forward_fill,
-                color: Default_Theme.primaryColor1, size: 30),
+          topWidget: Container(
+            padding: const EdgeInsets.all(12),
+            decoration: BoxDecoration(
+              color: Default_Theme.surfaceElevated,
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(
+                color: Default_Theme.accentColor1.withValues(alpha: 0.2),
+                width: 1,
+              ),
+            ),
+            child: IconButton(
+              padding: EdgeInsets.zero,
+              constraints: const BoxConstraints(),
+              style: const ButtonStyle(
+                  tapTargetSize: MaterialTapTargetSize.shrinkWrap),
+              onPressed: () => musicPlayer.skipToNext(),
+              icon: const Icon(MingCute.skip_forward_fill,
+                  color: Default_Theme.primaryColor1, size: 28),
+            ),
           ),
           bottomWidget: null,
         ),
@@ -754,25 +831,24 @@ class _PlayPauseButton extends StatelessWidget {
     return BlocBuilder<MiniPlayerBloc, MiniPlayerState>(
       builder: (context, state) {
         Widget child;
-        // Determine button color based on state
-        // - Playing/Working states: accentColor1 (sky blue) handled by PlayPauseButton
-        // - Completed (repeat icon): accentColor1 (sky blue)
-        // - Initial/Processing/Error: accentColor2 (pink)
         Color buttonColor = Default_Theme.accentColor2;
+        Color shadowColor = Default_Theme.accentColor2;
 
         if (state is MiniPlayerInitial || state is MiniPlayerProcessing) {
           child = const CircularProgressIndicator(
               color: Default_Theme.primaryColor1);
           buttonColor = Default_Theme.accentColor2;
+          shadowColor = Default_Theme.accentColor2;
         } else if (state is MiniPlayerCompleted) {
           child = const Icon(FontAwesome.rotate_right_solid,
               color: Default_Theme.primaryColor1, size: 35);
-          buttonColor =
-              Default_Theme.accentColor1; // Sky blue for completed/repeat
+          buttonColor = Default_Theme.accentColor1;
+          shadowColor = Default_Theme.accentColor1;
         } else if (state is MiniPlayerError) {
           child = const Icon(MingCute.warning_line,
               color: Default_Theme.primaryColor1);
           buttonColor = Default_Theme.accentColor2;
+          shadowColor = Default_Theme.accentColor2;
         } else if (state is MiniPlayerWorking) {
           if (state.isBuffering) {
             child = const CircularProgressIndicator(
@@ -780,6 +856,7 @@ class _PlayPauseButton extends StatelessWidget {
             buttonColor = state.isPlaying
                 ? Default_Theme.accentColor1
                 : Default_Theme.accentColor2;
+            shadowColor = buttonColor;
           } else {
             return PlayPauseButton(
               size: 75,
@@ -790,35 +867,46 @@ class _PlayPauseButton extends StatelessWidget {
           }
         } else {
           child = const SizedBox();
+          shadowColor = Default_Theme.accentColor1;
         }
 
         return AnimatedContainer(
             duration: const Duration(milliseconds: 200),
             curve: Curves.easeOutCubic,
             decoration: BoxDecoration(
+              gradient: Default_Theme.accentGradient,
               boxShadow: [
-                BoxShadow(color: buttonColor, spreadRadius: 1, blurRadius: 20)
+                BoxShadow(
+                  color: shadowColor.withValues(alpha: 0.5),
+                  spreadRadius: 2,
+                  blurRadius: 25,
+                ),
+                BoxShadow(
+                  color: shadowColor.withValues(alpha: 0.2),
+                  spreadRadius: 5,
+                  blurRadius: 40,
+                ),
               ],
               shape: BoxShape.circle,
-              color: buttonColor,
             ),
             width: 75,
             height: 75,
-            child:
-                Center(child: SizedBox(width: 35, height: 35, child: child)));
+            child: Center(
+                child: SizedBox(width: 35, height: 35, child: child)));
       },
     );
   }
 }
 
-class AmbientImgShadowWidget extends StatefulWidget {
-  const AmbientImgShadowWidget({super.key});
+class _BlurredBackgroundWidget extends StatefulWidget {
+  const _BlurredBackgroundWidget({super.key});
 
   @override
-  State<AmbientImgShadowWidget> createState() => _AmbientImgShadowWidgetState();
+  State<_BlurredBackgroundWidget> createState() =>
+      _BlurredBackgroundWidgetState();
 }
 
-class _AmbientImgShadowWidgetState extends State<AmbientImgShadowWidget> {
+class _BlurredBackgroundWidgetState extends State<_BlurredBackgroundWidget> {
   Color? cachedColor;
   String? lastArtUri;
 
@@ -834,20 +922,44 @@ class _AmbientImgShadowWidgetState extends State<AmbientImgShadowWidget> {
             _fetchPalette(artUri);
           }
 
-          return Padding(
-            padding: const EdgeInsets.only(bottom: 100.0),
-            child: RepaintBoundary(
-              child: AnimatedContainer(
-                duration: const Duration(milliseconds: 500),
-                decoration: BoxDecoration(
-                  gradient: RadialGradient(
-                    colors: [
-                      (cachedColor ?? const Color.fromARGB(255, 163, 44, 115))
-                          .withValues(alpha: 0.30),
-                      Colors.transparent,
-                    ],
-                    center: Alignment.center,
-                    radius: 0.65,
+          return ClipRect(
+            child: BackdropFilter(
+              filter: ImageFilter.blur(sigmaX: 50, sigmaY: 50),
+              child: Padding(
+                padding: const EdgeInsets.only(bottom: 100.0),
+                child: RepaintBoundary(
+                  child: AnimatedContainer(
+                    duration: const Duration(milliseconds: 500),
+                    decoration: BoxDecoration(
+                      gradient: RadialGradient(
+                        colors: [
+                          (cachedColor ??
+                                  Default_Theme.accentColor1)
+                              .withValues(alpha: 0.25),
+                          (cachedColor ??
+                                  Default_Theme.accentColor1)
+                              .withValues(alpha: 0.15),
+                          Default_Theme.themeColor.withValues(alpha: 0.8),
+                          Default_Theme.themeColor,
+                        ],
+                        center: Alignment.center,
+                        radius: 0.8,
+                        stops: const [0.0, 0.4, 0.7, 1.0],
+                      ),
+                    ),
+                    child: Container(
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          begin: Alignment.topCenter,
+                          end: Alignment.bottomCenter,
+                          colors: [
+                            Default_Theme.themeColor.withValues(alpha: 0.3),
+                            Default_Theme.themeColor.withValues(alpha: 0.6),
+                            Default_Theme.themeColor,
+                          ],
+                        ),
+                      ),
+                    ),
                   ),
                 ),
               ),
@@ -863,7 +975,7 @@ class _AmbientImgShadowWidgetState extends State<AmbientImgShadowWidget> {
       if (mounted) {
         setState(() {
           cachedColor = palette.dominantColor?.color ??
-              const Color.fromARGB(255, 68, 252, 255);
+              Default_Theme.accentColor1;
         });
       }
     } catch (e) {

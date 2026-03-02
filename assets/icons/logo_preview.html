@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Musiq Logo Preview</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0D0D0D 0%, #1A1A1A 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+            color: #F5F5F5;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        h1 {
+            font-size: 3rem;
+            background: linear-gradient(135deg, #00B4D8, #0077B6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            color: #B3B3B3;
+            font-size: 1.2rem;
+        }
+        
+        .logo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+        
+        .logo-card {
+            background: rgba(26, 26, 26, 0.8);
+            border-radius: 24px;
+            padding: 40px;
+            text-align: center;
+            border: 1px solid rgba(0, 180, 216, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .logo-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 180, 216, 0.15);
+        }
+        
+        .logo-card img {
+            width: 256px;
+            height: 256px;
+            object-fit: contain;
+            margin-bottom: 24px;
+        }
+        
+        .logo-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 8px;
+            color: #F5F5F5;
+        }
+        
+        .logo-card p {
+            color: #B3B3B3;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+        
+        .color-palette {
+            background: rgba(26, 26, 26, 0.8);
+            border-radius: 24px;
+            padding: 40px;
+            margin-top: 40px;
+        }
+        
+        .color-palette h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2rem;
+        }
+        
+        .colors {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+        }
+        
+        .color-swatch {
+            border-radius: 16px;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .swatch {
+            width: 100%;
+            height: 100px;
+            border-radius: 12px;
+            margin-bottom: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+        
+        .color-name {
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+        
+        .color-hex {
+            color: #B3B3B3;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+        }
+        
+        .usage-tips {
+            background: rgba(26, 26, 26, 0.8);
+            border-radius: 24px;
+            padding: 40px;
+            margin-top: 40px;
+        }
+        
+        .usage-tips h2 {
+            margin-bottom: 20px;
+            font-size: 2rem;
+        }
+        
+        .usage-tips ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .usage-tips li {
+            padding: 12px 0;
+            padding-left: 30px;
+            position: relative;
+            color: #B3B3B3;
+        }
+        
+        .usage-tips li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #00B4D8;
+            font-weight: bold;
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .logo-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .logo-card img {
+                width: 200px;
+                height: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎵 Musiq Logo Collection</h1>
+            <p class="subtitle">Modern Blue Gradient Logo Design for Music Player App</p>
+        </header>
+        
+        <div class="logo-grid">
+            <!-- Logo 1 -->
+            <div class="logo-card">
+                <img src="musiq_logo.svg" alt="Musiq Main Logo">
+                <h3>Main Logo</h3>
+                <p>Full detailed logo with M integrated with musical note. Best for marketing materials and large displays.</p>
+                <p style="margin-top: 12px; color: #00B4D8;">512x512px</p>
+            </div>
+            
+            <!-- Logo 2 -->
+            <div class="logo-card">
+                <img src="musiq_logo_simple.svg" alt="Musiq Simple Logo">
+                <h3>Simple Logo</h3>
+                <p>Simplified version optimized for small sizes. Better recognition at app icon sizes.</p>
+                <p style="margin-top: 12px; color: #00B4D8;">512x512px</p>
+            </div>
+            
+            <!-- Logo 3 -->
+            <div class="logo-card">
+                <img src="musiq_logo_android.svg" alt="Musiq Android Logo">
+                <h3>Android Adaptive Icon</h3>
+                <p>Optimized for Android adaptive icons with proper safe zones and scaling.</p>
+                <p style="margin-top: 12px; color: #00B4D8;">1024x1024px</p>
+            </div>
+            
+            <!-- Logo 4 -->
+            <div class="logo-card">
+                <img src="musiq_logo_bg.svg" alt="Musiq Background">
+                <h3>Icon Background</h3>
+                <p>Background layer for Android adaptive icons with subtle blue gradient glow.</p>
+                <p style="margin-top: 12px; color: #00B4D8;">1024x1024px</p>
+            </div>
+        </div>
+        
+        <!-- Color Palette -->
+        <div class="color-palette">
+            <h2>🎨 Brand Color Palette</h2>
+            <div class="colors">
+                <div class="color-swatch">
+                    <div class="swatch" style="background: #00B4D8;"></div>
+                    <div class="color-name">Ocean Blue</div>
+                    <div class="color-hex">#00B4D8</div>
+                </div>
+                
+                <div class="color-swatch">
+                    <div class="swatch" style="background: #0096C7;"></div>
+                    <div class="color-name">Deep Blue</div>
+                    <div class="color-hex">#0096C7</div>
+                </div>
+                
+                <div class="color-swatch">
+                    <div class="swatch" style="background: #0077B6;"></div>
+                    <div class="color-name">Navy Blue</div>
+                    <div class="color-hex">#0077B6</div>
+                </div>
+                
+                <div class="color-swatch">
+                    <div class="swatch" style="background: #48CAE4;"></div>
+                    <div class="color-name">Sky Blue</div>
+                    <div class="color-hex">#48CAE4</div>
+                </div>
+                
+                <div class="color-swatch">
+                    <div class="swatch" style="background: #0D0D0D;"></div>
+                    <div class="color-name">Dark Background</div>
+                    <div class="color-hex">#0D0D0D</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Usage Tips -->
+        <div class="usage-tips">
+            <h2>📋 How to Use These Logos</h2>
+            <ul>
+                <li>Convert SVG files to PNG using Inkscape or online converter</li>
+                <li>Use simple logo for app icons (better at small sizes)</li>
+                <li>Use main logo for marketing and large displays</li>
+                <li>Android adaptive icons need both foreground and background layers</li>
+                <li>Generate multiple sizes: 512x512, 256x256, 128x128, 48x48</li>
+                <li>Test icons on actual devices before finalizing</li>
+                <li>Keep SVG files as master copies for future scaling</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background Circle with Dark Theme -->
+  <circle cx="256" cy="256" r="256" fill="#0D0D0D"/>
+  
+  <!-- Gradient Definition -->
+  <defs>
+    <linearGradient id="blueGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#00B4D8"/>
+      <stop offset="50%" style="stop-color:#0096C7"/>
+      <stop offset="100%" style="stop-color:#0077B6"/>
+    </linearGradient>
+    
+    <linearGradient id="glowGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#48CAE4;stop-opacity:0.4"/>
+      <stop offset="100%" style="stop-color:#0077B6;stop-opacity:0.2"/>
+    </linearGradient>
+    
+    <!-- Glow Filter -->
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="8" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  
+  <!-- Outer Glow Ring -->
+  <circle cx="256" cy="256" r="240" fill="url(#glowGradient)" opacity="0.3"/>
+  
+  <!-- Main M Shape with Musical Note Integration -->
+  <g filter="url(#glow)">
+    <!-- Left leg of M -->
+    <path d="M 140 180 L 140 360" 
+          stroke="url(#blueGradient)" 
+          stroke-width="45" 
+          stroke-linecap="round"
+          fill="none"/>
+    
+    <!-- Right leg of M -->
+    <path d="M 372 180 L 372 360" 
+          stroke="url(#blueGradient)" 
+          stroke-width="45" 
+          stroke-linecap="round"
+          fill="none"/>
+    
+    <!-- Middle V of M -->
+    <path d="M 140 180 L 256 300 L 372 180" 
+          stroke="url(#blueGradient)" 
+          stroke-width="45" 
+          stroke-linecap="round" 
+          stroke-linejoin="round"
+          fill="none"/>
+    
+    <!-- Musical Note Stem (integrated with right side) -->
+    <path d="M 372 180 L 372 120" 
+          stroke="url(#blueGradient)" 
+          stroke-width="35" 
+          stroke-linecap="round"
+          fill="none"/>
+    
+    <!-- Musical Note Head -->
+    <ellipse cx="372" cy="380" rx="50" ry="40" 
+             fill="url(#blueGradient)"
+             transform="rotate(-15 372 380)"/>
+    
+    <!-- Musical Note Flag (curved) -->
+    <path d="M 372 120 Q 420 140 420 180 Q 420 200 400 190" 
+          stroke="url(#blueGradient)" 
+          stroke-width="35" 
+          stroke-linecap="round"
+          fill="none"/>
+  </g>
+  
+  <!-- Inner Highlight for 3D Effect -->
+  <path d="M 155 195 L 155 345" 
+        stroke="#48CAE4" 
+        stroke-width="8" 
+        stroke-linecap="round"
+        opacity="0.5"
+        fill="none"/>
+  
+  <path d="M 357 195 L 357 345" 
+        stroke="#48CAE4" 
+        stroke-width="8" 
+        stroke-linecap="round"
+        opacity="0.5"
+        fill="none"/>
+  
+  <!-- Small accent circles for visual interest -->
+  <circle cx="256" cy="256" r="8" fill="#48CAE4" opacity="0.6"/>
+  
+  <!-- Bottom gradient overlay for depth -->
+  <ellipse cx="256" cy="380" rx="180" ry="40" 
+           fill="url(#glowGradient)" 
+           opacity="0.2"/>
+</svg>

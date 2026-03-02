@@ -1,5 +1,5 @@
- ![BloomeeTunes](./assets/docs/bloomeetunes_new_banner.png)
-**<h1 align=center>Bloomee🌸</h1>**
+ ![Musiq](./assets/docs/bloomeetunes_new_banner.png)
+**<h1 align=center>Musiq🎵</h1>**
 <p align="center"><img src=https://img.shields.io/sourceforge/dt/bloomee?style=for-the-badge&logoSize=auto&label=DOWNLOADS(SF)
  /> <a href="https://github.com/HemantKArya/BloomeeTunes/releases/latest"><img alt="GitHub Downloads (all assets, all releases)" src="https://img.shields.io/github/downloads/HemantKArya/BloomeeTunes/total?style=for-the-badge&label=DOWNLOADS(GH)" >
 <img alt="GitHub Release" src="https://img.shields.io/github/v/release/HemantKArya/BloomeeTunes?display_name=release&style=for-the-badge&color=f01d7c" ></a>
@@ -10,20 +10,20 @@
 </p>
 
 
-Bloomee is experimental cross-platform open Source Music player designed to bring you Ad-free tunes from various sources. Dive into a world of limitless music from platforms like YouTube and YTM, with more sources blooming soon! 🌼🎵
+Musiq is an experimental cross-platform open Source Music player designed to bring you Ad-free tunes from various sources. Dive into a world of limitless music from platforms like YouTube and YTM, with more sources blooming soon! 🎵🎶
 
 
-![BloomeeTunesScrnShots](./assets/docs/banner2BloomeScrnShot.png)
+![MusiqScrnShots](./assets/docs/banner2BloomeScrnShot.png)
 
-![BloomeeDesktop](./assets/docs/lyricsscrn.png)
+![MusiqDesktop](./assets/docs/lyricsscrn.png)
 
-### **Why Bloomee?**
+### **Why Musiq?**
 
 🌟 **Ad-Free Experience:** Say goodbye to interruptions and enjoy uninterrupted musical bliss.
 
 🌍 **Multi-Source Player:** Access your favorite tracks from diverse platforms, with more sources continually joining our melody garden.
 
-🚀 **Flutter-Powered Learning:** Bloomee is not just about music; it's about learning and growing with Flutter and BLoC architecture. Explore the intersection of beautiful design and smooth functionality while mastering the art of app development.
+🚀 **Flutter-Powered Learning:** Musiq is not just about music; it's about learning and growing with Flutter and BLoC architecture. Explore the intersection of beautiful design and smooth functionality while mastering the art of app development.
 
 ### **Features**
 - [x] 🚫 Ad-Free Music
@@ -49,7 +49,7 @@ Bloomee is experimental cross-platform open Source Music player designed to brin
 
 <h3 align=center>Download for Android, Windows & Linux(dev) 😍</h3>
 <p align="center"><a href="https://github.com/HemantKArya/BloomeeTunes/releases"><img src="https://img.shields.io/badge/GitHub-100000?style=for-the-badge&logo=github&logoColor=white" height=40/></a>
-<a href="https://sourceforge.net/projects/bloomee/files/latest/download"><img alt="Download BloomeeTunes" src="https://a.fsdn.com/con/app/sf-download-button" height=40 srcset="https://a.fsdn.com/con/app/sf-download-button?button_size=2x 2x"></a></p>
+<a href="https://sourceforge.net/projects/bloomee/files/latest/download"><img alt="Download Musiq" src="https://a.fsdn.com/con/app/sf-download-button" height=40 srcset="https://a.fsdn.com/con/app/sf-download-button?button_size=2x 2x"></a></p>
 </br>
 
 <h3 align="center"> Now you can support me via</h3>
@@ -57,17 +57,17 @@ Bloomee is experimental cross-platform open Source Music player designed to brin
 "> <img src="https://img.shields.io/liberapay/patrons/hemantkarya?style=for-the-badge"><br><a href="https://liberapay.com/hemantkarya/donate"></p>
 
 
-### **Contribute to BloomeeTunes! 🎶**
+### **Contribute to Musiq! 🎶**
 
-🌱 **Every Note Counts:** Your contribution, no matter how small, adds to the richness of Bloomee. Whether you're fixing a bug, enhancing features, or suggesting improvements, your notes in our melody matter. Also I'm new to flutter, So every contribution will help me and this project.
+🌱 **Every Note Counts:** Your contribution, no matter how small, adds to the richness of Musiq. Whether you're fixing a bug, enhancing features, or suggesting improvements, your notes in our melody matter. Also I'm new to flutter, So every contribution will help me and this project.
 
-🚀 **Learn and Grow:** Contribute to Bloomee and enhance your Flutter and BLoC skills. Every pull request is an opportunity to learn, and we encourage contributors of all levels to join the journey.
+🚀 **Learn and Grow:** Contribute to Musiq and enhance your Flutter and BLoC skills. Every pull request is an opportunity to learn, and we encourage contributors of all levels to join the journey.
 
 To ensure a smooth and collaborative contribution process, we kindly ask that you first open an issue to discuss your ideas or proposed changes. This helps us align on the best approach and makes the review process more efficient. For detailed guidelines, please refer to our [CONTRIBUTING.md](CONTRIBUTING.md).
 
 **How to Contribute:**
 
-1. **Fork the Repository:** Start your Bloomee journey by forking **main(Branch)**.
+1. **Fork the Repository:** Start your Musiq journey by forking **main(Branch)**.
 
 2. **Clone Locally:** Clone the forked repository to your local machine.
 
@@ -77,7 +77,7 @@ To ensure a smooth and collaborative contribution process, we kindly ask that yo
 
 5. **Push Changes:** Push your changes to your forked repository.
 
-6. **Create a Pull Request:** Submit a pull request, and let your notes join the Bloomee Symphony!
+6. **Create a Pull Request:** Submit a pull request, and let your notes join the Musiq Symphony!
 
 </br>
 <p align=center>
