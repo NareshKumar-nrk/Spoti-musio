@@ -9,7 +9,7 @@ import 'package:Bloomee/screens/widgets/playlist_card.dart';
 import 'package:Bloomee/screens/widgets/shimmer_widget.dart';
 import 'package:Bloomee/screens/widgets/sign_board_widget.dart';
 import 'package:Bloomee/screens/widgets/song_tile.dart';
-import 'package:Bloomee/utils/list_animations.dart';
+import 'package:Bloomee/utils/list_animations.dart' as custom_widgets;
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:icons_plus/icons_plus.dart';
@@ -368,7 +368,7 @@ class _SearchScreenState extends State<SearchScreen> {
                                     state.mediaItems.isNotEmpty) {
                                   log("Search Results: ${state.mediaItems.length}",
                                       name: "SearchScreen");
-                                  return AnimatedStaggeredList(
+                                  return custom_widgets.AnimatedStaggeredList(
                                     itemCount: state.hasReachedMax
                                         ? state.mediaItems.length
                                         : state.mediaItems.length + 1,
@@ -407,7 +407,7 @@ class _SearchScreenState extends State<SearchScreen> {
                                     state.albumItems.isNotEmpty) {
                                   return Align(
                                     alignment: Alignment.topCenter,
-                                    child: AnimatedGrid(
+                                    child: custom_widgets.AnimatedGrid(
                                       itemCount: state.albumItems.length,
                                       crossAxisCount: 3,
                                       childAspectRatio: 0.75,
@@ -423,7 +423,7 @@ class _SearchScreenState extends State<SearchScreen> {
                                     state.artistItems.isNotEmpty) {
                                   return Align(
                                     alignment: Alignment.topCenter,
-                                    child: AnimatedGrid(
+                                    child: custom_widgets.AnimatedGrid(
                                       itemCount: state.artistItems.length,
                                       crossAxisCount: 3,
                                       childAspectRatio: 0.85,
@@ -439,7 +439,7 @@ class _SearchScreenState extends State<SearchScreen> {
                                     state.playlistItems.isNotEmpty) {
                                   return Align(
                                     alignment: Alignment.topCenter,
-                                    child: AnimatedGrid(
+                                    child: custom_widgets.AnimatedGrid(
                                       itemCount: state.playlistItems.length,
                                       crossAxisCount: 3,
                                       childAspectRatio: 0.75,

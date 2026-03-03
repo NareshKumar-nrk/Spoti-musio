@@ -143,7 +143,7 @@ class _AlbumCardState extends State<AlbumCard>
                       boxShadow: Default_Theme.blueGlowShadow,
                     ),
                     child: const Icon(
-                      MingCute.play_2_fill,
+                      MingCute.play_fill,
                       color: Colors.white,
                       size: 32,
                     ),
@@ -194,3 +194,4 @@ class _AlbumCardState extends State<AlbumCard>
     );
   }
 }
+

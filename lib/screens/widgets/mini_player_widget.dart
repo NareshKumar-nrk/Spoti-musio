@@ -325,7 +325,7 @@ class _MiniPlayerCardState extends State<MiniPlayerCard>
       child: IconButton(
         padding: const EdgeInsets.all(8),
         icon: Icon(
-          isPrevious ? MingCute.skip_backward_fill : MingCute.skip_forward_fill,
+          isPrevious ? MingCute.skip_previous_fill : MingCute.skip_forward_fill,
           color: Default_Theme.primaryColor1,
           size: 24,
         ),
@@ -356,7 +356,7 @@ class _MiniPlayerCardState extends State<MiniPlayerCard>
       child: IconButton(
         padding: const EdgeInsets.all(10),
         icon: Icon(
-          widget.state.isPlaying ? MingCute.pause_2_fill : MingCute.play_2_fill,
+          widget.state.isPlaying ? MingCute.pause_fill : MingCute.play_fill,
           color: Colors.white,
           size: 26,
         ),
@@ -445,3 +445,4 @@ class _MiniPlayerCardState extends State<MiniPlayerCard>
     );
   }
 }
+

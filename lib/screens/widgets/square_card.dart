@@ -149,7 +149,7 @@ class _SquareImgCardState extends State<SquareImgCard>
                     boxShadow: Default_Theme.blueGlowShadow,
                   ),
                   child: const Icon(
-                    MingCute.play_2_fill,
+                    MingCute.play_fill,
                     color: Colors.white,
                     size: 28,
                   ),
@@ -236,3 +236,4 @@ class _SquareImgCardState extends State<SquareImgCard>
     );
   }
 }
+

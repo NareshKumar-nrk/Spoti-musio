@@ -251,7 +251,7 @@ class _HorizontalCardViewState extends State<HorizontalCardView> {
                     child: ListView.builder(
                       controller: _scrollController,
                       scrollDirection: Axis.horizontal,
-                      itemCount: data['items'].length,
+                      itemCount: widget.data['items'].length,
                       itemBuilder: (context, i) {
                         return StaggeredListItem(
                           index: i,
@@ -259,25 +259,25 @@ class _HorizontalCardViewState extends State<HorizontalCardView> {
                           staggerDuration: const Duration(milliseconds: 40),
                           child: GestureDetector(
                             onTap: () {
-                              switch (data["items"][i]['type']) {
+                              switch (widget.data["items"][i]['type']) {
                                 case "playlist":
                                 case "chart":
                                   Navigator.push(
                                     context,
                                     MaterialPageRoute(
                                       builder: (context) => YoutubePlaylist(
-                                        imgPath: data["items"][i]["image"],
-                                        title: data["items"][i]["title"],
-                                        subtitle: data["items"][i]["subtitle"],
-                                        type: data["items"][i]["type"],
-                                        id: data["items"][i]["id"],
+                                        imgPath: widget.data["items"][i]["image"],
+                                        title: widget.data["items"][i]["title"],
+                                        subtitle: widget.data["items"][i]["subtitle"],
+                                        type: widget.data["items"][i]["type"],
+                                        id: widget.data["items"][i]["id"],
                                       ),
                                     ),
                                   );
                                   break;
                                 case "video":
                                   ExternalMediaImporter.ytMediaImporter(
-                                          'https://youtu.be/${(data["items"][i]["id"] as String).replaceAll("youtube", "")}')
+                                          'https://youtu.be/${(widget.data["items"][i]["id"] as String).replaceAll("youtube", "")}')
                                       .then((value) async {
                                     if (value != null) {
                                       await context
@@ -291,17 +291,17 @@ class _HorizontalCardViewState extends State<HorizontalCardView> {
                               }
                             },
                             child: SquareImgCard(
-                              imgPath: data["items"][i]["image"].toString(),
-                              title: data["items"][i]["title"].toString(),
-                              subtitle: data["items"][i]["subtitle"].toString(),
-                              isWide: data["items"][i]['isWide'],
-                              tag: (data["items"][i]['type'] == "playlist" ||
-                                      data["items"][i]['type'] == "chart")
-                                  ? '${data["items"][i]["count"]}'
+                              imgPath: widget.data["items"][i]["image"].toString(),
+                              title: widget.data["items"][i]["title"].toString(),
+                              subtitle: widget.data["items"][i]["subtitle"].toString(),
+                              isWide: widget.data["items"][i]['isWide'],
+                              tag: (widget.data["items"][i]['type'] == "playlist" ||
+                                      widget.data["items"][i]['type'] == "chart")
+                                  ? '${widget.data["items"][i]["count"]}'
                                       .replaceAll('songs', 'Tracks')
-                                  : data["items"][i]["count"].toString(),
-                              isList: (data["items"][i]['type'] == "playlist" ||
-                                      data["items"][i]['type'] == "chart")
+                                  : widget.data["items"][i]["count"].toString(),
+                              isList: (widget.data["items"][i]['type'] == "playlist" ||
+                                      widget.data["items"][i]['type'] == "chart")
                                   ? true
                                   : false,
                             ),
