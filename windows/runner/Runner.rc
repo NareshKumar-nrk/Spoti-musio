@@ -89,6 +89,7 @@ BEGIN
     BEGIN
         BLOCK "040904e4"
         BEGIN
+<<<<<<< HEAD
             VALUE "CompanyName", "Muziq-vibez" "\0"
             VALUE "FileDescription", "muziq-vibez" "\0"
             VALUE "FileVersion", VERSION_AS_STRING "\0"
@@ -96,6 +97,15 @@ BEGIN
             VALUE "LegalCopyright", "Copyright (C) 2025 Muziq-vibez. All rights reserved." "\0"
             VALUE "OriginalFilename", "muziq-vibez.exe" "\0"
             VALUE "ProductName", "muziq-vibez" "\0"
+=======
+            VALUE "CompanyName", "Musiq" "\0"
+            VALUE "FileDescription", "musiq" "\0"
+            VALUE "FileVersion", VERSION_AS_STRING "\0"
+            VALUE "InternalName", "musiq" "\0"
+            VALUE "LegalCopyright", "Copyright (C) 2025 Musiq. All rights reserved." "\0"
+            VALUE "OriginalFilename", "musiq.exe" "\0"
+            VALUE "ProductName", "musiq" "\0"
+>>>>>>> 83cd746b936fd38b7b70635742be18b4971bce98
             VALUE "ProductVersion", VERSION_AS_STRING "\0"
         END
     END

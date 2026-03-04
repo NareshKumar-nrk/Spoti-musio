@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Musiq Logo Preview - Modern Music Player Branding</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: linear-gradient(135deg, #0D0D0D 0%, #1A1A1A 50%, #0D0D0D 100%);
+            min-height: 100vh;
+            padding: 60px 20px;
+            color: #F5F5F5;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 80px;
+            animation: fadeInDown 0.8s ease;
+        }
+        
+        h1 {
+            font-size: 4rem;
+            background: linear-gradient(135deg, #00B4D8, #0096C7, #0077B6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 16px;
+            font-weight: 800;
+            letter-spacing: -2px;
+        }
+        
+        .subtitle {
+            color: #B3B3B3;
+            font-size: 1.3rem;
+            font-weight: 300;
+        }
+        
+        .logo-showcase {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 50px;
+            margin-bottom: 80px;
+        }
+        
+        .logo-card {
+            background: rgba(26, 26, 26, 0.6);
+            backdrop-filter: blur(10px);
+            border-radius: 32px;
+            padding: 50px;
+            text-align: center;
+            border: 1px solid rgba(0, 180, 216, 0.15);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            animation: fadeInUp 0.8s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .logo-card:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(0, 180, 216, 0.05), transparent);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+        
+        .logo-card:hover {
+            transform: translateY(-12px) scale(1.02);
+            box-shadow: 
+                0 30px 60px rgba(0, 180, 216, 0.2),
+                0 0 40px rgba(0, 180, 216, 0.1);
+            border-color: rgba(0, 180, 216, 0.3);
+        }
+        
+        .logo-card:hover:before {
+            opacity: 1;
+        }
+        
+        .logo-container {
+            position: relative;
+            z-index: 1;
+            margin-bottom: 30px;
+        }
+        
+        .logo-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 12px;
+            color: #F5F5F5;
+            font-weight: 700;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .logo-card p {
+            color: #B3B3B3;
+            font-size: 1rem;
+            line-height: 1.7;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .size-badge {
+            display: inline-block;
+            margin-top: 16px;
+            padding: 8px 20px;
+            background: linear-gradient(135deg, #00B4D8, #0077B6);
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .color-palette {
+            background: rgba(26, 26, 26, 0.6);
+            backdrop-filter: blur(10px);
+            border-radius: 32px;
+            padding: 50px;
+            margin-top: 60px;
+            border: 1px solid rgba(0, 180, 216, 0.15);
+            animation: fadeInUp 1s ease;
+        }
+        
+        .color-palette h2 {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, #00B4D8, #0096C7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .colors {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 24px;
+        }
+        
+        .color-swatch {
+            border-radius: 20px;
+            padding: 24px;
+            text-align: center;
+            background: rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease;
+        }
+        
+        .color-swatch:hover {
+            transform: translateY(-5px);
+        }
+        
+        .swatch {
+            width: 100%;
+            height: 120px;
+            border-radius: 16px;
+            margin-bottom: 16px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .color-name {
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: #F5F5F5;
+        }
+        
+        .color-hex {
+            color: #00B4D8;
+            font-family: 'Courier New', monospace;
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+        
+        .usage-tips {
+            background: rgba(26, 26, 26, 0.6);
+            backdrop-filter: blur(10px);
+            border-radius: 32px;
+            padding: 50px;
+            margin-top: 60px;
+            border: 1px solid rgba(0, 180, 216, 0.15);
+            animation: fadeInUp 1.2s ease;
+        }
+        
+        .usage-tips h2 {
+            margin-bottom: 30px;
+            font-size: 2.5rem;
+            color: #F5F5F5;
+        }
+        
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .tip-item {
+            padding: 20px;
+            background: rgba(0, 180, 216, 0.05);
+            border-radius: 16px;
+            border-left: 4px solid #00B4D8;
+            color: #B3B3B3;
+            transition: all 0.3s ease;
+        }
+        
+        .tip-item:hover {
+            background: rgba(0, 180, 216, 0.1);
+            transform: translateX(8px);
+        }
+        
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .logo-showcase {
+                grid-template-columns: 1fr;
+            }
+            
+            .logo-card {
+                padding: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎵 Musiq</h1>
+            <p class="subtitle">Modern Music Player - Brand Identity & Logo Collection</p>
+        </header>
+        
+        <!-- Logo 1: Main Logo -->
+        <div class="logo-showcase">
+            <div class="logo-card">
+                <div class="logo-container">
+                    <svg width="280" height="280" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="256" cy="256" r="256" fill="#0D0D0D"/>
+                        <defs>
+                            <linearGradient id="blueGradient1" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#00B4D8"/>
+                                <stop offset="50%" style="stop-color:#0096C7"/>
+                                <stop offset="100%" style="stop-color:#0077B6"/>
+                            </linearGradient>
+                            <filter id="glow1" x="-50%" y="-50%" width="200%" height="200%">
+                                <feGaussianBlur stdDeviation="8" result="coloredBlur"/>
+                                <feMerge>
+                                    <feMergeNode in="coloredBlur"/>
+                                    <feMergeNode in="SourceGraphic"/>
+                                </feMerge>
+                            </filter>
+                        </defs>
+                        <g filter="url(#glow1)">
+                            <path d="M 140 180 L 140 360" stroke="url(#blueGradient1)" stroke-width="45" stroke-linecap="round" fill="none"/>
+                            <path d="M 372 180 L 372 360" stroke="url(#blueGradient1)" stroke-width="45" stroke-linecap="round" fill="none"/>
+                            <path d="M 140 180 L 256 300 L 372 180" stroke="url(#blueGradient1)" stroke-width="45" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                            <path d="M 372 180 L 372 120" stroke="url(#blueGradient1)" stroke-width="35" stroke-linecap="round" fill="none"/>
+                            <ellipse cx="372" cy="380" rx="50" ry="40" fill="url(#blueGradient1)" transform="rotate(-15 372 380)"/>
+                            <path d="M 372 120 Q 420 140 420 180 Q 420 200 400 190" stroke="url(#blueGradient1)" stroke-width="35" stroke-linecap="round" fill="none"/>
+                        </g>
+                        <circle cx="256" cy="256" r="8" fill="#48CAE4" opacity="0.6"/>
+                    </svg>
+                </div>
+                <h3>Main Logo</h3>
+                <p>Stylized "M" integrated with musical note. Features blue gradient and modern glow effects.</p>
+                <div class="size-badge">512×512px</div>
+            </div>
+            
+            <!-- Logo 2: Simple Logo -->
+            <div class="logo-card">
+                <div class="logo-container">
+                    <svg width="280" height="280" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="256" cy="256" r="256" fill="#0D0D0D"/>
+                        <defs>
+                            <linearGradient id="blueGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#00B4D8"/>
+                                <stop offset="100%" style="stop-color:#0077B6"/>
+                            </linearGradient>
+                        </defs>
+                        <g>
+                            <rect x="320" y="140" width="40" height="240" rx="20" fill="url(#blueGrad2)"/>
+                            <ellipse cx="340" cy="380" rx="65" ry="50" fill="url(#blueGrad2)"/>
+                            <path d="M 340 160 Q 420 180 420 260 Q 420 300 360 280" fill="url(#blueGrad2)"/>
+                        </g>
+                        <path d="M 120 200 L 120 380 L 120 200 L 256 340 L 392 200 L 392 380" stroke="#0096C7" stroke-width="30" stroke-linecap="round" stroke-linejoin="round" opacity="0.4" fill="none"/>
+                        <circle cx="256" cy="256" r="200" stroke="#00B4D8" stroke-width="2" opacity="0.3" fill="none"/>
+                    </svg>
+                </div>
+                <h3>Simple Logo</h3>
+                <p>Bold, simplified design optimized for app icons and small sizes. Better recognition.</p>
+                <div class="size-badge">512×512px</div>
+            </div>
+            
+            <!-- Logo 3: Android Version -->
+            <div class="logo-card">
+                <div class="logo-container">
+                    <svg width="280" height="280" viewBox="0 0 1024 1024" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="iconGradient3" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#00B4D8"/>
+                                <stop offset="50%" style="stop-color:#0096C7"/>
+                                <stop offset="100%" style="stop-color:#0077B6"/>
+                            </linearGradient>
+                            <filter id="shadow3" x="-50%" y="-50%" width="200%" height="200%">
+                                <feDropShadow dx="0" dy="8" stdDeviation="20" flood-color="#000000" flood-opacity="0.4"/>
+                            </filter>
+                        </defs>
+                        <rect width="1024" height="1024" fill="#0D0D0D"/>
+                        <g filter="url(#shadow3)">
+                            <ellipse cx="580" cy="680" rx="140" ry="110" fill="url(#iconGradient3)"/>
+                            <rect x="540" y="280" width="80" height="420" rx="40" fill="url(#iconGradient3)"/>
+                            <path d="M 580 320 Q 720 360 720 500 Q 720 580 600 540 L 620 460 Q 660 480 660 420 Q 660 380 580 360 Z" fill="url(#iconGradient3)"/>
+                        </g>
+                        <circle cx="512" cy="512" r="400" stroke="#00B4D8" stroke-width="3" opacity="0.2" fill="none"/>
+                        <circle cx="512" cy="512" r="12" fill="#48CAE4" opacity="0.8"/>
+                    </svg>
+                </div>
+                <h3>Android Adaptive Icon</h3>
+                <p>Optimized for Android with proper safe zones. Includes foreground and background layers.</p>
+                <div class="size-badge">1024×1024px</div>
+            </div>
+            
+            <!-- Logo 4: Background Layer -->
+            <div class="logo-card">
+                <div class="logo-container">
+                    <svg width="280" height="280" viewBox="0 0 1024 1024" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="bgGrad4" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#1A1A1A"/>
+                                <stop offset="50%" style="stop-color:#0D0D0D"/>
+                                <stop offset="100%" style="stop-color:#0A0A0A"/>
+                            </linearGradient>
+                            <radialGradient id="accentGlow4" cx="50%" cy="50%" r="50%">
+                                <stop offset="0%" style="stop-color:#00B4D8;stop-opacity:0.15"/>
+                                <stop offset="100%" style="stop-color:#00B4D8;stop-opacity:0"/>
+                            </radialGradient>
+                        </defs>
+                        <rect width="1024" height="1024" fill="url(#bgGrad4)"/>
+                        <circle cx="512" cy="512" r="512" fill="url(#accentGlow4)"/>
+                        <circle cx="0" cy="0" r="400" fill="#00B4D8" opacity="0.03"/>
+                        <circle cx="1024" cy="1024" r="400" fill="#00B4D8" opacity="0.03"/>
+                    </svg>
+                </div>
+                <h3>Icon Background</h3>
+                <p>Subtle gradient background with blue glow accent. Pairs with foreground for adaptive icons.</p>
+                <div class="size-badge">1024×1024px</div>
+            </div>
+        </div>
+        
+        <!-- Color Palette -->
+        <div class="color-palette">
+            <h2>🎨 Brand Color Palette</h2>
+            <div class="colors">
+                <div class="color-swatch">
+                    <div class="swatch" style="background: linear-gradient(135deg, #00B4D8, #0096C7);"></div>
+                    <div class="color-name">Ocean Blue</div>
+                    <div class="color-hex">#00B4D8</div>
+                </div>
+                
+                <div class="color-swatch">
+                    <div class="swatch" style="background: linear-gradient(135deg, #0096C7, #0077B6);"></div>
+                    <div class="color-name">Deep Blue</div>
+                    <div class="color-hex">#0096C7</div>
+                </div>
+                
+                <div class="color-swatch">
+                    <div class="swatch" style="background: linear-gradient(135deg, #0077B6, #005F92);"></div>
+                    <div class="color-name">Navy Blue</div>
+                    <div class="color-hex">#0077B6</div>
+                </div>
+                
+                <div class="color-swatch">
+                    <div class="swatch" style="background: linear-gradient(135deg, #48CAE4, #00B4D8);"></div>
+                    <div class="color-name">Sky Blue</div>
+                    <div class="color-hex">#48CAE4</div>
+                </div>
+                
+                <div class="color-swatch">
+                    <div class="swatch" style="background: linear-gradient(135deg, #1A1A1A, #0D0D0D);"></div>
+                    <div class="color-name">Dark Background</div>
+                    <div class="color-hex">#0D0D0D</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Usage Tips -->
+        <div class="usage-tips">
+            <h2>📋 How to Use These Logos</h2>
+            <div class="tips-grid">
+                <div class="tip-item">
+                    <strong>✓ Convert to PNG</strong><br>
+                    Use Inkscape or online converter to create PNG versions at multiple sizes
+                </div>
+                <div class="tip-item">
+                    <strong>✓ App Icons</strong><br>
+                    Use simple logo for app icons (better recognition at small sizes)
+                </div>
+                <div class="tip-item">
+                    <strong>✓ Marketing</strong><br>
+                    Use main logo for marketing materials and large displays
+                </div>
+                <div class="tip-item">
+                    <strong>✓ Android Setup</strong><br>
+                    Use both foreground and background layers for adaptive icons
+                </div>
+                <div class="tip-item">
+                    <strong>✓ Multiple Sizes</strong><br>
+                    Generate: 512×512, 256×256, 128×128, 48×48, 32×32
+                </div>
+                <div class="tip-item">
+                    <strong>✓ Test on Devices</strong><br>
+                    Always test icons on actual devices before finalizing
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

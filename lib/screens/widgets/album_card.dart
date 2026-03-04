@@ -7,16 +7,40 @@ import 'package:flutter/material.dart';
 import 'package:icons_plus/icons_plus.dart';
 import 'package:responsive_framework/responsive_framework.dart';
 
-class AlbumCard extends StatelessWidget {
+class AlbumCard extends StatefulWidget {
   final AlbumModel album;
-  final ValueNotifier<bool> hovering = ValueNotifier(false);
+
   AlbumCard({
     super.key,
     required this.album,
   });
 
-  void setHovering(bool isHovering) {
-    hovering.value = isHovering;
+  @override
+  State<AlbumCard> createState() => _AlbumCardState();
+}
+
+class _AlbumCardState extends State<AlbumCard>
+    with SingleTickerProviderStateMixin {
+  bool _isHovering = false;
+  late AnimationController _controller;
+  late Animation<double> _scaleAnimation;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = AnimationController(
+      duration: const Duration(milliseconds: 200),
+      vsync: this,
+    );
+    _scaleAnimation = Tween<double>(begin: 1.0, end: 1.04).animate(
+      CurvedAnimation(parent: _controller, curve: Curves.easeOut),
+    );
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
   }
 
   @override
@@ -30,101 +54,144 @@ class AlbumCard extends StatelessWidget {
             width: ResponsiveBreakpoints.of(context).isMobile
                 ? constraints.maxWidth * 0.9
                 : 220,
-            child: GestureDetector(
-              onTap: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                      builder: (context) => AlbumView(
-                            album: album,
-                          )),
-                );
-              },
-              child: MouseRegion(
-                onEnter: (event) {
-                  setHovering(true);
+            child: MouseRegion(
+              onEnter: (_) => _onHover(true),
+              onExit: (_) => _onHover(false),
+              child: GestureDetector(
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                        builder: (context) => AlbumView(
+                              album: widget.album,
+                            )),
+                  );
                 },
-                onExit: (event) {
-                  setHovering(false);
-                },
-                child: Card(
-                  color: Colors.transparent,
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      SizedBox.square(
-                        child: Hero(
-                          tag: album.sourceId,
-                          child: Stack(
-                            children: [
-                              LoadImageCached(
-                                imageUrl: formatImgURL(
-                                    album.imageURL, ImageQuality.medium),
-                              ),
-                              ValueListenableBuilder(
-                                valueListenable: hovering,
-                                builder: (context, child, value) {
-                                  return Positioned.fill(
-                                    child: AnimatedContainer(
-                                      duration:
-                                          const Duration(milliseconds: 300),
-                                      color: hovering.value
-                                          ? Colors.black.withValues(alpha: 0.5)
-                                          : Colors.transparent,
-                                      child: Center(
-                                        child: AnimatedOpacity(
-                                          duration:
-                                              const Duration(milliseconds: 200),
-                                          opacity: hovering.value ? 1 : 0,
-                                          child: const Icon(
-                                            MingCute.play_circle_line,
-                                            color: Colors.white,
-                                            size: 50,
-                                          ),
-                                        ),
-                                      ),
-                                    ),
-                                  );
-                                },
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
-                      Padding(
-                        padding: const EdgeInsets.only(
-                          top: 8,
-                        ),
-                        child: Text(
-                          album.name,
-                          maxLines: 2,
-                          textAlign: TextAlign.center,
-                          style: Default_Theme.secondoryTextStyleMedium
-                              .merge(TextStyle(
-                            fontSize: 14,
-                            color: Default_Theme.primaryColor1
-                                .withValues(alpha: 0.9),
-                          )),
-                        ),
-                      ),
-                      Text(
-                        album.artists,
-                        maxLines: 1,
-                        textAlign: TextAlign.center,
-                        overflow: TextOverflow.ellipsis,
-                        style: Default_Theme.secondoryTextStyleMedium
-                            .merge(TextStyle(
-                          fontSize: 12,
-                          color: Default_Theme.primaryColor1
-                              .withValues(alpha: 0.7),
-                        )),
-                      ),
-                    ],
-                  ),
+                child: AnimatedBuilder(
+                  animation: _scaleAnimation,
+                  builder: (context, child) {
+                    return Transform.scale(
+                      scale: _scaleAnimation.value,
+                      child: child,
+                    );
+                  },
+                  child: _buildCard(),
                 ),
               ),
             ),
           );
         }));
   }
+
+  void _onHover(bool isHovering) {
+    setState(() => _isHovering = isHovering);
+    if (isHovering) {
+      _controller.forward();
+    } else {
+      _controller.reverse();
+    }
+  }
+
+  Widget _buildCard() {
+    return Card(
+      color: Colors.transparent,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          _buildImageContainer(),
+          _buildTextContent(),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildImageContainer() {
+    return Hero(
+      tag: widget.album.sourceId,
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(Default_Theme.imageRadius),
+        child: Stack(
+          children: [
+            AspectRatio(
+              aspectRatio: 1,
+              child: LoadImageCached(
+                imageUrl: formatImgURL(widget.album.imageURL, ImageQuality.medium),
+                fit: BoxFit.cover,
+              ),
+            ),
+            // Gradient overlay on hover
+            Positioned.fill(
+              child: AnimatedContainer(
+                duration: const Duration(milliseconds: 200),
+                decoration: BoxDecoration(
+                  gradient: _isHovering ? Default_Theme.heroGradient : null,
+                ),
+              ),
+            ),
+            // Play button on hover
+            Positioned.fill(
+              child: AnimatedOpacity(
+                duration: const Duration(milliseconds: 200),
+                opacity: _isHovering ? 1.0 : 0.0,
+                child: Center(
+                  child: Container(
+                    width: 56,
+                    height: 56,
+                    decoration: BoxDecoration(
+                      gradient: Default_Theme.accentGradient,
+                      shape: BoxShape.circle,
+                      boxShadow: Default_Theme.blueGlowShadow,
+                    ),
+                    child: const Icon(
+                      MingCute.play_fill,
+                      color: Colors.white,
+                      size: 32,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildTextContent() {
+    return Padding(
+      padding: const EdgeInsets.only(top: 10),
+      child: Column(
+        children: [
+          Text(
+            widget.album.name,
+            maxLines: 2,
+            textAlign: TextAlign.center,
+            overflow: TextOverflow.ellipsis,
+            style: Default_Theme.secondoryTextStyleMedium
+                .merge(const TextStyle(
+              fontSize: 14,
+              fontWeight: FontWeight.w600,
+              color: Default_Theme.primaryColor1,
+              height: 1.3,
+            )),
+          ),
+          const SizedBox(height: 4),
+          Text(
+            widget.album.artists,
+            maxLines: 1,
+            textAlign: TextAlign.center,
+            overflow: TextOverflow.ellipsis,
+            style: Default_Theme.secondoryTextStyleMedium
+                .merge(const TextStyle(
+              fontSize: 12,
+              fontWeight: FontWeight.normal,
+              color: Default_Theme.primaryColor2,
+              height: 1.2,
+            )),
+          ),
+        ],
+      ),
+    );
+  }
 }
+

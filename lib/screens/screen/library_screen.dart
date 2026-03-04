@@ -10,6 +10,7 @@ import 'package:Bloomee/screens/screen/common_views/playlist_view.dart';
 import 'package:Bloomee/screens/screen/library_views/cubit/current_playlist_cubit.dart';
 import 'package:Bloomee/screens/screen/library_views/more_opts_sheet.dart';
 import 'package:Bloomee/screens/widgets/more_bottom_sheet.dart';
+import 'package:Bloomee/screens/widgets/shimmer_widget.dart';
 import 'package:Bloomee/screens/widgets/sign_board_widget.dart';
 import 'package:Bloomee/screens/widgets/song_tile.dart';
 import 'package:Bloomee/services/db/bloomee_db_service.dart';
@@ -176,17 +177,11 @@ class _LibraryScreenViewState extends State<_LibraryScreenView> {
                     if (isLoading)
                       SliverToBoxAdapter(
                         child: Padding(
-                          padding: const EdgeInsets.only(top: 4, bottom: 8),
-                          child: Center(
-                            child: SizedBox(
-                              width: 16,
-                              height: 16,
-                              child: CircularProgressIndicator(
-                                strokeWidth: 2,
-                                color:
-                                    Default_Theme.accentColor1.withOpacity(0.6),
-                              ),
-                            ),
+                          padding: const EdgeInsets.all(16.0),
+                          child: ShimmerGrid(
+                            crossAxisCount: 3,
+                            itemCount: 6,
+                            duration: const Duration(milliseconds: 1500),
                           ),
                         ),
                       ),

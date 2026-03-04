@@ -1,0 +1,56 @@
+<svg width="1024" height="1024" viewBox="0 0 1024 1024" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Android Adaptive Icon - Foreground Layer (1024x1024) -->
+  
+  <!-- Gradient Definitions -->
+  <defs>
+    <linearGradient id="bgGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#1A1A1A"/>
+      <stop offset="100%" style="stop-color:#0D0D0D"/>
+    </linearGradient>
+    
+    <linearGradient id="iconGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#00B4D8"/>
+      <stop offset="50%" style="stop-color:#0096C7"/>
+      <stop offset="100%" style="stop-color:#0077B6"/>
+    </linearGradient>
+    
+    <filter id="shadow" x="-50%" y="-50%" width="200%" height="200%">
+      <feDropShadow dx="0" dy="8" stdDeviation="20" flood-color="#000000" flood-opacity="0.4"/>
+    </filter>
+  </defs>
+  
+  <!-- Background -->
+  <rect width="1024" height="1024" fill="url(#bgGradient)"/>
+  
+  <!-- Main Icon Group with Shadow -->
+  <g filter="url(#shadow)">
+    <!-- Musical Note Head -->
+    <ellipse cx="580" cy="680" rx="140" ry="110" fill="url(#iconGradient)"/>
+    
+    <!-- Musical Note Stem -->
+    <rect x="540" y="280" width="80" height="420" rx="40" fill="url(#iconGradient)"/>
+    
+    <!-- Musical Note Flag -->
+    <path d="M 580 320 Q 720 360 720 500 Q 720 580 600 540 L 620 460 Q 660 480 660 420 Q 660 380 580 360 Z" 
+          fill="url(#iconGradient)"/>
+    
+    <!-- Letter M (stylized, behind note) -->
+    <path d="M 280 340 L 280 680 M 280 340 L 512 580 L 744 340 L 744 680" 
+          stroke="url(#iconGradient)" 
+          stroke-width="60" 
+          stroke-linecap="round" 
+          stroke-linejoin="round"
+          opacity="0.5"
+          fill="none"/>
+  </g>
+  
+  <!-- Subtle glow ring -->
+  <circle cx="512" cy="512" r="400" 
+          stroke="#00B4D8" 
+          stroke-width="3" 
+          opacity="0.2"
+          fill="none"/>
+  
+  <!-- Highlight accents -->
+  <circle cx="512" cy="512" r="12" fill="#48CAE4" opacity="0.8"/>
+</svg>

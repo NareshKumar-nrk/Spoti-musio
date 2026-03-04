@@ -115,17 +115,33 @@ dev_dependencies:
 flutter_launcher_icons:
   android: true
   ios: true
+<<<<<<< HEAD
   adaptive_icon_background: "assets/icons/muziq_vibez_logo_1024.png"
   adaptive_icon_foreground: "assets/icons/muziq_vibez_logo_1024.png"
   image_path: "assets/icons/muziq_vibez_logo_1024.png"
+=======
+  adaptive_icon_background: "assets/icons/musiq_logo_bg.svg"
+  adaptive_icon_foreground: "assets/icons/musiq_logo_fg.svg"
+  image_path: "assets/icons/musiq_logo_gradient_note.svg"
+>>>>>>> 83cd746b936fd38b7b70635742be18b4971bce98
   min_sdk_android: 21 # android min sdk min:16, default 21
 
   macos:
     generate: true
+<<<<<<< HEAD
     image_path: "assets/icons/muziq_vibez_logo_512.png"
   windows:
     generate: true
     image_path: "assets/icons/muziq_vibez_logo_256.png"
+=======
+    image_path: "assets/icons/musiq_logo_gradient_note.svg"
+  windows:
+    generate: true
+    image_path: "assets/icons/musiq_logo_gradient_note.svg"
+  linux:
+    generate: true
+    image_path: "assets/icons/musiq_logo_gradient_note.svg"
+>>>>>>> 83cd746b936fd38b7b70635742be18b4971bce98
     
 
 # The following section is specific to Flutter packages.
@@ -134,7 +150,13 @@ flutter:
 
   # To add assets to your application, add an assets section, like this:
   assets:
+<<<<<<< HEAD
     - assets/icons/muziq_vibez_logo_1024.png
+=======
+    - assets/icons/musiq_logo_gradient_note.svg
+    - assets/icons/musiq_logo_fg.svg
+    - assets/icons/musiq_logo_bg.svg
+>>>>>>> 83cd746b936fd38b7b70635742be18b4971bce98
     - assets/icons/lazy_loading.png
     
   fonts:

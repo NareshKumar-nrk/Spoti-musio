@@ -1,4 +1,5 @@
 import 'package:Bloomee/screens/widgets/global_footer.dart';
+import 'package:Bloomee/utils/list_animations.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:Bloomee/routes_and_consts/global_str_consts.dart';
@@ -26,21 +27,14 @@ class GlobalRoutes {
         pageBuilder: (context, state) {
           return CustomTransitionPage(
             child: const AudioPlayerView(),
-            transitionDuration: const Duration(milliseconds: 100),
-            reverseTransitionDuration: const Duration(milliseconds: 100),
+            transitionDuration: const Duration(milliseconds: 300),
+            reverseTransitionDuration: const Duration(milliseconds: 300),
             transitionsBuilder:
                 (context, animation, secondaryAnimation, child) {
-              const begin = Offset(0.0, 1.0);
-              const end = Offset.zero;
-              final tween = Tween(begin: begin, end: end);
-              final curvedAnimation = CurvedAnimation(
-                parent: animation,
-                reverseCurve: Curves.easeIn,
-                curve: Curves.easeInOut,
-              );
-              final offsetAnimation = curvedAnimation.drive(tween);
-              return SlideTransition(
-                position: offsetAnimation,
+              return SlidePageTransition(
+                animation: animation,
+                axis: Axis.vertical,
+                distance: 50.0,
                 child: child,
               );
             },
@@ -51,7 +45,20 @@ class GlobalRoutes {
         path: '/AddToPlaylist',
         parentNavigatorKey: globalRouterKey,
         name: GlobalStrConsts.addToPlaylistScreen,
-        builder: (context, state) => const AddToPlaylistScreen(),
+        pageBuilder: (context, state) {
+          return CustomTransitionPage(
+            child: const AddToPlaylistScreen(),
+            transitionDuration: const Duration(milliseconds: 250),
+            reverseTransitionDuration: const Duration(milliseconds: 250),
+            transitionsBuilder:
+                (context, animation, secondaryAnimation, child) {
+              return ScaleFadeTransition(
+                animation: animation,
+                child: child,
+              );
+            },
+          );
+        },
       ),
       StatefulShellRoute.indexedStack(
           builder: (context, state, navigationShell) =>
@@ -68,33 +75,108 @@ class GlobalRoutes {
               GoRoute(
                   name: GlobalStrConsts.exploreScreen,
                   path: '/Explore',
-                  builder: (context, state) => const ExploreScreen(),
+                  pageBuilder: (context, state) {
+                    return CustomTransitionPage(
+                      child: const ExploreScreen(),
+                      transitionDuration: const Duration(milliseconds: 250),
+                      reverseTransitionDuration:
+                          const Duration(milliseconds: 250),
+                      transitionsBuilder:
+                          (context, animation, secondaryAnimation, child) {
+                        return SharedAxisTransition(
+                          animation: animation,
+                          axis: Axis.horizontal,
+                          child: child,
+                        );
+                      },
+                    );
+                  },
                   routes: [
                     GoRoute(
                         name: GlobalStrConsts.ChartScreen,
                         path: 'ChartScreen:chartName',
-                        builder: (context, state) => ChartScreen(
-                            chartName:
-                                state.pathParameters['chartName'] ?? "none")),
+                        pageBuilder: (context, state) {
+                          return CustomTransitionPage(
+                            child: ChartScreen(
+                                chartName:
+                                    state.pathParameters['chartName'] ??
+                                        "none"),
+                            transitionDuration:
+                                const Duration(milliseconds: 250),
+                            reverseTransitionDuration:
+                                const Duration(milliseconds: 250),
+                            transitionsBuilder: (context, animation,
+                                secondaryAnimation, child) {
+                              return SlidePageTransition(
+                                animation: animation,
+                                axis: Axis.horizontal,
+                                child: child,
+                              );
+                            },
+                          );
+                        }),
                   ])
             ]),
             StatefulShellBranch(routes: [
               GoRoute(
                   name: GlobalStrConsts.libraryScreen,
                   path: '/Library',
-                  builder: (context, state) => const LibraryScreen(),
+                  pageBuilder: (context, state) {
+                    return CustomTransitionPage(
+                      child: const LibraryScreen(),
+                      transitionDuration: const Duration(milliseconds: 250),
+                      reverseTransitionDuration:
+                          const Duration(milliseconds: 250),
+                      transitionsBuilder:
+                          (context, animation, secondaryAnimation, child) {
+                        return SharedAxisTransition(
+                          animation: animation,
+                          axis: Axis.horizontal,
+                          child: child,
+                        );
+                      },
+                    );
+                  },
                   routes: [
                     GoRoute(
                       path: GlobalStrConsts.ImportMediaFromPlatforms,
                       name: GlobalStrConsts.ImportMediaFromPlatforms,
-                      builder: (context, state) =>
-                          const ImportMediaFromPlatformsView(),
+                      pageBuilder: (context, state) {
+                        return CustomTransitionPage(
+                          child: const ImportMediaFromPlatformsView(),
+                          transitionDuration:
+                              const Duration(milliseconds: 250),
+                          reverseTransitionDuration:
+                              const Duration(milliseconds: 250),
+                          transitionsBuilder: (context, animation,
+                              secondaryAnimation, child) {
+                            return ScaleFadeTransition(
+                              animation: animation,
+                              child: child,
+                            );
+                          },
+                        );
+                      },
                     ),
                     GoRoute(
                       name: GlobalStrConsts.playlistView,
                       path: GlobalStrConsts.playlistView,
-                      builder: (context, state) {
-                        return const PlaylistView();
+                      pageBuilder: (context, state) {
+                        return CustomTransitionPage(
+                          child: const PlaylistView(),
+                          transitionDuration:
+                              const Duration(milliseconds: 250),
+                          reverseTransitionDuration:
+                              const Duration(milliseconds: 250),
+                          transitionsBuilder: (context, animation,
+                              secondaryAnimation, child) {
+                            return SlidePageTransition(
+                              animation: animation,
+                              axis: Axis.horizontal,
+                              child: child,
+                            );
+                          },
+                        );
                       },
                     ),
                   ]),
@@ -103,15 +185,29 @@ class GlobalRoutes {
               GoRoute(
                 name: GlobalStrConsts.searchScreen,
                 path: '/Search',
-                builder: (context, state) {
+                pageBuilder: (context, state) {
+                  Widget child;
                   if (state.uri.queryParameters['query'] != null) {
-                    return SearchScreen(
+                    child = SearchScreen(
                       searchQuery:
                           state.uri.queryParameters['query']!.toString(),
                     );
                   } else {
-                    return const SearchScreen();
+                    child = const SearchScreen();
                   }
+                  return CustomTransitionPage(
+                    child: child,
+                    transitionDuration: const Duration(milliseconds: 250),
+                    reverseTransitionDuration: const Duration(milliseconds: 250),
+                    transitionsBuilder:
+                        (context, animation, secondaryAnimation, child) {
+                      return SharedAxisTransition(
+                        animation: animation,
+                        axis: Axis.horizontal,
+                        child: child,
+                      );
+                    },
+                  );
                 },
               ),
             ]),
@@ -119,7 +215,21 @@ class GlobalRoutes {
               GoRoute(
                 name: GlobalStrConsts.offlineScreen,
                 path: '/Offline',
-                builder: (context, state) => const OfflineScreen(),
+                pageBuilder: (context, state) {
+                  return CustomTransitionPage(
+                    child: const OfflineScreen(),
+                    transitionDuration: const Duration(milliseconds: 250),
+                    reverseTransitionDuration: const Duration(milliseconds: 250),
+                    transitionsBuilder:
+                        (context, animation, secondaryAnimation, child) {
+                      return SharedAxisTransition(
+                        animation: animation,
+                        axis: Axis.horizontal,
+                        child: child,
+                      );
+                    },
+                  );
+                },
               ),
             ]),
           ])

@@ -6,8 +6,10 @@ import 'package:Bloomee/screens/widgets/album_card.dart';
 import 'package:Bloomee/screens/widgets/artist_card.dart';
 import 'package:Bloomee/screens/widgets/more_bottom_sheet.dart';
 import 'package:Bloomee/screens/widgets/playlist_card.dart';
+import 'package:Bloomee/screens/widgets/shimmer_widget.dart';
 import 'package:Bloomee/screens/widgets/sign_board_widget.dart';
 import 'package:Bloomee/screens/widgets/song_tile.dart';
+import 'package:Bloomee/utils/list_animations.dart' as custom_widgets;
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:icons_plus/icons_plus.dart';
@@ -357,10 +359,8 @@ class _SearchScreenState extends State<SearchScreen> {
                             FetchSearchResultsState>(
                             builder: (context, state) {
                               if (state is FetchSearchResultsLoading) {
-                                return const Center(
-                                  child: CircularProgressIndicator(
-                                    color: Default_Theme.accentColor2,
-                                  ),
+                                return ShimmerSearchResults(
+                                  duration: const Duration(milliseconds: 1200),
                                 );
                               } else if (state.loadingState ==
                                   LoadingState.loaded) {
@@ -368,20 +368,17 @@ class _SearchScreenState extends State<SearchScreen> {
                                     state.mediaItems.isNotEmpty) {
                                   log("Search Results: ${state.mediaItems.length}",
                                       name: "SearchScreen");
-                                  return ListView.builder(
-                                    controller: _scrollController,
+                                  return custom_widgets.AnimatedStaggeredList(
                                     itemCount: state.hasReachedMax
                                         ? state.mediaItems.length
                                         : state.mediaItems.length + 1,
                                     itemBuilder: (context, index) {
                                       if (index == state.mediaItems.length) {
-                                        return const Center(
-                                          child: SizedBox(
-                                            height: 30,
-                                            width: 30,
-                                            child: CircularProgressIndicator(
-                                              color: Default_Theme.accentColor2,
-                                            ),
+                                        return Padding(
+                                          padding: const EdgeInsets.all(16.0),
+                                          child: ShimmerSongTile(
+                                            duration: const Duration(
+                                                milliseconds: 1200),
                                           ),
                                         );
                                       }
@@ -410,16 +407,15 @@ class _SearchScreenState extends State<SearchScreen> {
                                     state.albumItems.isNotEmpty) {
                                   return Align(
                                     alignment: Alignment.topCenter,
-                                    child: SingleChildScrollView(
-                                      physics: const BouncingScrollPhysics(),
-                                      child: Wrap(
-                                        alignment: WrapAlignment.center,
-                                        runSpacing: 10,
-                                        children: [
-                                          for (var album in state.albumItems)
-                                            AlbumCard(album: album)
-                                        ],
-                                      ),
+                                    child: custom_widgets.AnimatedGrid(
+                                      itemCount: state.albumItems.length,
+                                      crossAxisCount: 3,
+                                      childAspectRatio: 0.75,
+                                      padding: const EdgeInsets.all(8),
+                                      itemBuilder: (context, index) {
+                                        return AlbumCard(
+                                            album: state.albumItems[index]);
+                                      },
                                     ),
                                   );
                                 } else if (state.resultType ==
@@ -427,16 +423,15 @@ class _SearchScreenState extends State<SearchScreen> {
                                     state.artistItems.isNotEmpty) {
                                   return Align(
                                     alignment: Alignment.topCenter,
-                                    child: SingleChildScrollView(
-                                      physics: const BouncingScrollPhysics(),
-                                      child: Wrap(
-                                        alignment: WrapAlignment.center,
-                                        runSpacing: 10,
-                                        children: [
-                                          for (var artist in state.artistItems)
-                                            ArtistCard(artist: artist)
-                                        ],
-                                      ),
+                                    child: custom_widgets.AnimatedGrid(
+                                      itemCount: state.artistItems.length,
+                                      crossAxisCount: 3,
+                                      childAspectRatio: 0.85,
+                                      padding: const EdgeInsets.all(8),
+                                      itemBuilder: (context, index) {
+                                        return ArtistCard(
+                                            artist: state.artistItems[index]);
+                                      },
                                     ),
                                   );
                                 } else if (state.resultType ==
@@ -444,20 +439,17 @@ class _SearchScreenState extends State<SearchScreen> {
                                     state.playlistItems.isNotEmpty) {
                                   return Align(
                                     alignment: Alignment.topCenter,
-                                    child: SingleChildScrollView(
-                                      physics: const BouncingScrollPhysics(),
-                                      child: Wrap(
-                                        alignment: WrapAlignment.center,
-                                        runSpacing: 10,
-                                        children: [
-                                          for (var playlist
-                                              in state.playlistItems)
-                                            PlaylistCard(
-                                              playlist: playlist,
-                                              sourceEngine: _sourceEngine,
-                                            )
-                                        ],
-                                      ),
+                                    child: custom_widgets.AnimatedGrid(
+                                      itemCount: state.playlistItems.length,
+                                      crossAxisCount: 3,
+                                      childAspectRatio: 0.75,
+                                      padding: const EdgeInsets.all(8),
+                                      itemBuilder: (context, index) {
+                                        return PlaylistCard(
+                                          playlist: state.playlistItems[index],
+                                          sourceEngine: _sourceEngine,
+                                        );
+                                      },
                                     ),
                                   );
                                 } else {

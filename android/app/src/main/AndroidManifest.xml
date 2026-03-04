@@ -10,7 +10,11 @@
     <uses-permission android:name="android.permission.ACCESS_NOTIFICATION_POLICY" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
     <application
+<<<<<<< HEAD
         android:label="Muziq-vibez"
+=======
+        android:label="Musiq"
+>>>>>>> 83cd746b936fd38b7b70635742be18b4971bce98
         android:name="${applicationName}"
         android:usesCleartextTraffic="true"
         android:icon="@mipmap/ic_launcher">

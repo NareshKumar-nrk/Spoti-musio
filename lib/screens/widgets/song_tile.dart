@@ -20,42 +20,44 @@ class _SongCardStyles {
     const TextStyle(
       fontWeight: FontWeight.w600,
       color: Default_Theme.primaryColor1,
-      fontSize: 14,
+      fontSize: 15,
+      letterSpacing: 0.2,
     ),
   );
 
   static final subtitleStyle = Default_Theme.tertiaryTextStyle.merge(
-    TextStyle(
-      color: Default_Theme.primaryColor1.withValues(alpha: 0.8),
+    const TextStyle(
+      color: Default_Theme.primaryColor2,
       fontSize: 13,
+      fontWeight: FontWeight.normal,
     ),
   );
 
-  static const borderRadius = BorderRadius.all(Radius.circular(12));
+  static const borderRadius = BorderRadius.all(Radius.circular(14));
   static const imageBorderRadius = BorderRadius.all(Radius.circular(10));
   static const tilePadding =
-      EdgeInsets.only(left: 10, right: 2, top: 4, bottom: 4);
-  static const buttonPadding = EdgeInsets.symmetric(horizontal: 2);
+      EdgeInsets.symmetric(horizontal: 12, vertical: 8);
+  static const buttonPadding = EdgeInsets.symmetric(horizontal: 4);
 
   // Cached action icons to avoid recreation
   static const playIcon = Icon(
     FontAwesome.play_solid,
-    size: 30,
+    size: 28,
     color: Default_Theme.primaryColor1,
   );
   static const copyIcon = Icon(
     Icons.copy_outlined,
-    size: 25,
+    size: 24,
     color: Default_Theme.primaryColor1,
   );
   static const infoIcon = Icon(
     MingCute.information_line,
-    size: 30,
+    size: 28,
     color: Default_Theme.primaryColor1,
   );
   static const deleteIcon = Icon(
     MingCute.delete_2_line,
-    size: 28,
+    size: 26,
     color: Default_Theme.primaryColor1,
   );
   static const optionsIcon = Icon(
@@ -64,7 +66,7 @@ class _SongCardStyles {
   );
 }
 
-class SongCardWidget extends StatelessWidget {
+class SongCardWidget extends StatefulWidget {
   final MediaItemModel song;
   final bool showOptions;
   final bool showInfoBtn;
@@ -99,72 +101,144 @@ class SongCardWidget extends StatelessWidget {
   });
 
   @override
+  State<SongCardWidget> createState() => _SongCardWidgetState();
+}
+
+class _SongCardWidgetState extends State<SongCardWidget>
+    with SingleTickerProviderStateMixin {
+  bool _isHovering = false;
+  late AnimationController _controller;
+  late Animation<double> _scaleAnimation;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = AnimationController(
+      duration: const Duration(milliseconds: 150),
+      vsync: this,
+    );
+    _scaleAnimation = Tween<double>(begin: 1.0, end: 1.01).animate(
+      CurvedAnimation(parent: _controller, curve: Curves.easeOut),
+    );
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     final playerCubit = context.read<BloomeePlayerCubit>();
 
-    return SizedBox(
-      height: 70,
+    return MouseRegion(
+      onEnter: (_) => _onHover(true),
+      onExit: (_) => _onHover(false),
+      child: AnimatedBuilder(
+        animation: _scaleAnimation,
+        builder: (context, child) {
+          return Transform.scale(
+            scale: _scaleAnimation.value,
+            child: child,
+          );
+        },
+        child: _buildCard(playerCubit),
+      ),
+    );
+  }
+
+  void _onHover(bool isHovering) {
+    setState(() => _isHovering = isHovering);
+    if (isHovering) {
+      _controller.forward();
+    } else {
+      _controller.reverse();
+    }
+  }
+
+  Widget _buildCard(BloomeePlayerCubit playerCubit) {
+    return Container(
+      height: 76,
+      margin: const EdgeInsets.symmetric(vertical: 2),
+      decoration: BoxDecoration(
+        gradient: _isHovering
+            ? Default_Theme.cardGradientHover
+            : Default_Theme.cardGradient,
+        borderRadius: _SongCardStyles.borderRadius,
+        border: Border.all(
+          color: _isHovering
+              ? Default_Theme.accentColor1.withValues(alpha: 0.3)
+              : Colors.transparent,
+          width: 1,
+        ),
+        boxShadow: _isHovering
+            ? [
+                BoxShadow(
+                  color: Default_Theme.accentColor1.withValues(alpha: 0.15),
+                  blurRadius: 12,
+                  offset: const Offset(0, 4),
+                ),
+              ]
+            : null,
+      ),
       child: InkWell(
         borderRadius: _SongCardStyles.borderRadius,
         splashColor: Default_Theme.accentColor1.withValues(alpha: 0.2),
-        hoverColor: Default_Theme.primaryColor2.withValues(alpha: 0.1),
-        highlightColor: Default_Theme.primaryColor2.withValues(alpha: 0.1),
-        onTap: onTap,
-        onSecondaryTap: onOptionsTap,
+        onTap: widget.onTap,
+        onSecondaryTap: widget.onOptionsTap,
         child: Padding(
           padding: _SongCardStyles.tilePadding,
           child: Row(
             children: [
               _PlayingIndicator(
-                songId: song.id,
+                songId: widget.song.id,
                 mediaItemStream: playerCubit.bloomeePlayer.mediaItem,
               ),
               _SongImage(
                 imageUrl:
-                    formatImgURL(song.artUri.toString(), ImageQuality.low),
-                isWide: isWide,
+                    formatImgURL(widget.song.artUri.toString(), ImageQuality.low),
+                isWide: widget.isWide,
               ),
-              const SizedBox(width: 10),
+              const SizedBox(width: 12),
               Expanded(
                 child: _SongInfo(
-                  title: song.title,
-                  subtitle: subtitleOverride ?? song.artist ?? 'Unknown',
+                  title: widget.song.title,
+                  subtitle: widget.subtitleOverride ?? widget.song.artist ?? 'Unknown',
                 ),
               ),
-              if (showPlayBtn)
+              if (widget.showPlayBtn)
                 _ActionButton(
                   icon: _SongCardStyles.playIcon,
-                  onPressed: onPlayTap,
+                  onPressed: widget.onPlayTap,
                 ),
-              if (showCopyBtn)
+              if (widget.showCopyBtn)
                 _CopyButton(
-                  songTitle: song.title,
-                  songArtist: song.artist,
+                  songTitle: widget.song.title,
+                  songArtist: widget.song.artist,
                 ),
-              if (showInfoBtn)
+              if (widget.showInfoBtn)
                 _InfoButton(
-                  song: song,
-                  onInfoTap: onInfoTap,
+                  song: widget.song,
+                  onInfoTap: widget.onInfoTap,
                 ),
-              if (delDownBtn)
+              if (widget.delDownBtn)
                 _DeleteButton(
-                  song: song,
+                  song: widget.song,
                   playerCubit: playerCubit,
                 ),
-              if (showOptions)
+              if (widget.showOptions)
                 IconButton(
                   icon: _SongCardStyles.optionsIcon,
-                  onPressed: onOptionsTap,
+                  onPressed: widget.onOptionsTap,
                 ),
-              if (trailing != null) trailing!,
+              if (widget.trailing != null) widget.trailing!,
             ],
           ),
         ),
       ),
     );
   }
-
-  // Removed _buildActionButtons - inlined for better performance
 }
 
 // Extracted widget for playing indicator with snappy slide animation
